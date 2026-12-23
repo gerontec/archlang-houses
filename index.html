@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Two real houses in ArchLang</title>
+<style>
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #222; background: #f4f4f2; }
+  main { max-width: 46em; margin: 0 auto; padding: 32px 20px; }
+  h1 { font-size: 1.6em; margin: 0 0 .3em; }
+  .card { background: #fff; border-radius: 8px; padding: 16px 20px; margin: 16px 0; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .card h2 { margin: 0 0 .3em; font-size: 1.2em; }
+  .card a.go { display: inline-block; margin: 6px 8px 0 0; padding: 4px 12px; border-radius: 4px; background: #2d5d8a; color: #fff; text-decoration: none; }
+  .card a.go.alt { background: #fff; color: #2d5d8a; border: 1px solid #2d5d8a; }
+  small { color: #666; }
+</style>
+</head>
+<body>
+<main>
+<h1>Two real houses in ArchLang</h1>
+<p>Both houses stand in Bavaria and are drawn in <a href="https://github.com/ChanMeng666/archlang">ArchLang</a> from the basement to the roof.
+The 3D models are built with archlang-3d and set in Blender on the official terrain and the neighbouring buildings. The floor plans are rendered
+from the same source with <code>archlang compile --level n</code>. The roof frames are a preliminary design by archlang-roof, not a structural proof.
+The street names are replaced by "Musterstraße". The pages switch between English and German (button at the top right); the as-built model of house 1 is in German only.</p>
+
+<div class="card">
+<h2>House 1 – two houses under one roof</h2>
+<p>Semi-detached house: basement, ground floor, upper floor and attic, the north house, the veranda and the underfloor heating circuits.
+The north roof is matched to the main house with a gable dormer; the roof frame is sized from the plan.</p>
+<a class="go" href="house-1/?lang=en">3D</a><a class="go alt" href="house-1/plan.html?lang=en">Floor plans (2D)</a><a class="go alt" href="house-1/as-built/">As built (German)</a>
+</div>
+
+<div class="card">
+<h2>House 2 – apartment house, roof frame with three dormers</h2>
+<p>Three entrances, 21 flats over basement, ground floor, two upper floors and the attic, a garage and parking.
+One gable roof over the three houses with three dormers, 16 roof windows, four chimneys and 225 PV modules.</p>
+<a class="go" href="house-2/?lang=en">3D</a><a class="go alt" href="house-2/plan.html?lang=en">Floor plans (2D)</a>
+</div>
+
+<p><small>Terrain DGM1 and buildings LoD2 © Bayerische Vermessungsverwaltung (geodaten.bayern.de, CC BY 4.0).
+Land cover, water and paths © OpenStreetMap contributors (ODbL). Three.js (MIT).</small></p>
+</main>
+</body>
+</html>

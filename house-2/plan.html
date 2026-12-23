@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musterstraße 6 · 6a · 6b – Grundrisse</title>
+<style>
+  html, body { margin: 0; height: 100%; font: 14px/1.4 system-ui, sans-serif; background: #f4f2ee; overflow: hidden; }
+  #bar { position: fixed; top: 10px; right: 10px; z-index: 2; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+  .row { display: flex; gap: 4px; background: rgba(255,255,255,.9); padding: 4px; border-radius: 6px; align-items: center; }
+  button { font: inherit; border: 1px solid #bbb; background: #fff; border-radius: 4px; padding: 4px 10px; cursor: pointer; }
+  button.on { background: #2d5d8a; color: #fff; border-color: #2d5d8a; }
+  #info { position: fixed; top: 10px; left: 10px; z-index: 2; max-width: 460px; background: rgba(255,255,255,.9); padding: 8px 12px; border-radius: 6px; }
+  #stage { position: absolute; inset: 0; cursor: grab; touch-action: none; }
+  #stage.drag { cursor: grabbing; }
+  #plan { position: absolute; left: 0; top: 0; transform-origin: 0 0; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.2); user-select: none; -webkit-user-drag: none; }
+</style>
+</head>
+<body>
+<div id="info"><b id="ttl">Musterstraße 6 · 6a · 6b – Grundrisse</b><br><span id="sub"></span><br><span id="hlp"></span></div>
+<div id="bar">
+  <div class="row"><button id="b3D">3D</button><button class="on">2D</button><button id="bLang">EN</button></div>
+  <div class="row" id="lv">
+    <button data-l="-1"></button><button data-l="0"></button><button data-l="1"></button><button data-l="2"></button><button data-l="3"></button>
+  </div>
+  <div class="row"><button id="zIn">+</button><button id="zOut">−</button><button id="zFit"></button></div>
+</div>
+<div id="stage"><img id="plan" alt=""></div>
+<script>
+// Floor plans of the apartment house with the garage, rendered by the ArchLang CLI per storey
+// (archlang compile <plan> --level n -o plan_L<n>.svg, ArchLang 1.75.0, 2026-12-23). DE / EN like the 3D page.
+const LANG = (new URLSearchParams(location.search).get("lang") || localStorage.getItem("k9lang") || "de") === "en" ? "en" : "de";
+localStorage.setItem("k9lang", LANG);
+const T = (de, en) => (LANG === "en" ? en : de);
+document.documentElement.lang = LANG;
+const NAMES = { "-1": T("KG", "Bsmt"), "0": T("EG", "GF"), "1": T("1.OG", "1F"), "2": T("2.OG", "2F"), "3": T("DG", "Attic") };
+const LONG = { "-1": T("Kellergeschoss", "Basement"), "0": T("Erdgeschoss mit Garage", "Ground floor with garage"), "1": T("1. Obergeschoss", "First floor"), "2": T("2. Obergeschoss", "Second floor"), "3": T("Dachgeschoss", "Attic") };
+document.title = T("Musterstraße 6 · 6a · 6b – Grundrisse", "Musterstraße 6 · 6a · 6b – floor plans");
+document.getElementById("ttl").textContent = document.title;
+document.getElementById("hlp").textContent = T(
+  "Ziehen: verschieben · Mausrad / zwei Finger: zoomen · Doppelklick: einpassen. Raumnamen und Planköpfe wie im Plan (deutsch).",
+  "Drag: pan · wheel / two fingers: zoom · double-click: fit. Room names and title blocks as in the plan (German).");
+document.getElementById("zFit").textContent = T("Einpassen", "Fit");
+const bl = document.getElementById("bLang");
+bl.textContent = T("EN", "DE"); bl.title = T("English", "Deutsch");
+bl.onclick = () => { const u = new URL(location.href); u.searchParams.set("lang", T("en", "de")); location.href = u.href; };
+document.getElementById("b3D").onclick = () => { location.href = "./?lang=" + LANG; };
+
+const img = document.getElementById("plan"), stage = document.getElementById("stage");
+let s = 1, x = 0, y = 0, lvl = new URLSearchParams(location.search).get("level") || "0";
+const apply = () => { img.style.transform = `translate(${x}px, ${y}px) scale(${s})`; };
+function fit() {
+  const w = img.naturalWidth || 1000, h = img.naturalHeight || 1000;
+  s = Math.min(innerWidth / w, innerHeight / h) * 0.95;
+  x = (innerWidth - w * s) / 2; y = (innerHeight - h * s) / 2; apply();
+}
+function zoomAt(f, cx, cy) { x = cx - (cx - x) * f; y = cy - (cy - y) * f; s *= f; apply(); }
+function show(l) {
+  lvl = l;
+  for (const b of document.querySelectorAll("#lv button")) b.classList.toggle("on", b.dataset.l === l);
+  document.getElementById("sub").textContent = LONG[l];
+  img.onload = fit;
+  img.src = `plan_L${l}.svg`;
+  const u = new URL(location.href); u.searchParams.set("level", l); history.replaceState(null, "", u.href);
+}
+for (const b of document.querySelectorAll("#lv button")) { b.textContent = NAMES[b.dataset.l]; b.onclick = () => show(b.dataset.l); }
+document.getElementById("zIn").onclick = () => zoomAt(1.4, innerWidth / 2, innerHeight / 2);
+document.getElementById("zOut").onclick = () => zoomAt(1 / 1.4, innerWidth / 2, innerHeight / 2);
+document.getElementById("zFit").onclick = fit;
+stage.addEventListener("wheel", (e) => { e.preventDefault(); zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
+stage.addEventListener("dblclick", fit);
+const ptrs = new Map(); let pinch = 0;
+stage.addEventListener("pointerdown", (e) => { stage.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); stage.classList.add("drag"); });
+stage.addEventListener("pointermove", (e) => {
+  if (!ptrs.has(e.pointerId)) return;
+  const [px, py] = ptrs.get(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+  if (ptrs.size === 2) {
+    const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    if (pinch) zoomAt(d / pinch, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+    pinch = d;
+  } else { x += e.clientX - px; y += e.clientY - py; apply(); }
+});
+const up = (e) => { ptrs.delete(e.pointerId); pinch = 0; if (!ptrs.size) stage.classList.remove("drag"); };
+stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
+addEventListener("resize", fit);
+show(["-1", "0", "1", "2", "3"].includes(lvl) ? lvl : "0");
+</script>
+</body>
+</html>

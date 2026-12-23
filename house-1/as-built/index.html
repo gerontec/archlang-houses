@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haus 9 – 3D-Modell</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #f4f4f2; font: 14px/1.4 system-ui, sans-serif; color: #222; overflow: hidden; }
+  #c { width: 100%; height: 100%; display: block; touch-action: none; }
+  .box { position: absolute; left: 12px; background: rgba(255,255,255,.88); padding: 8px 12px; border-radius: 6px; max-width: 34em; }
+  #info { top: 12px; }
+  #credit { bottom: 12px; font-size: 12px; color: #555; }
+  #load { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #555; pointer-events: none; }
+  #bar { position: absolute; top: 12px; right: 12px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  #bar .row { display: flex; gap: 4px; background: rgba(255,255,255,.88); padding: 4px; border-radius: 6px; }
+  #bar button, #bar select { font: inherit; border: 1px solid #bbb; background: #fff; border-radius: 4px; padding: 4px 10px; cursor: pointer; }
+  #bar button.on { background: #2d5d8a; color: #fff; border-color: #2d5d8a; }
+  #walkbar { display: none; }
+  body.walk #walkbar { display: flex; }
+  body.walk #credit { display: none; }
+  #where { font-weight: 600; padding: 4px 6px; }
+  #joy { position: absolute; width: 110px; height: 110px; margin: -55px 0 0 -55px; border-radius: 50%;
+         border: 2px solid rgba(45,93,138,.6); background: rgba(255,255,255,.25); display: none; pointer-events: none; }
+  #joy i { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgba(45,93,138,.7); }
+  #cross { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; display: none; pointer-events: none; }
+  #cross::before, #cross::after { content: ""; position: absolute; background: rgba(0,0,0,.45); }
+  #cross::before { left: 4px; top: 0; width: 2px; height: 10px; }
+  #cross::after { top: 4px; left: 0; height: 2px; width: 10px; }
+  body.walk #cross { display: block; }
+  #peaks { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  #peaks div { position: absolute; transform: translate(-50%, -100%); white-space: nowrap; font-size: 11px;
+               color: #223; text-shadow: 0 0 3px #fff, 0 0 3px #fff; padding-bottom: 4px; }
+  #peaks div::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 1px; height: 4px; background: #223; }
+  #peaks div.main { font-size: 13px; font-weight: 600; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../../lib/three.module.js", "three/addons/": "../../lib/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="peaks"></div>
+<div id="load">Modell wird geladen …</div>
+<div class="box" id="info"><b>Haus 9 – 3D-Modell</b><br>
+<span id="sunline"></span><br><span id="help">Linke Maustaste: drehen · rechte Maustaste: verschieben · Mausrad: zum Mauszeiger zoomen · Doppelklick: Drehpunkt dorthin (Touch: ein / zwei Finger, Doppeltipp)</span></div>
+<div id="bar">
+  <div class="row"><button id="bOrbit" class="on">Rundum</button><button id="bWalk">Begehen</button></div>
+  <div class="row" id="viewbar"><button id="vHaus">Haus</button></div>
+  <div class="row" id="walkbar">
+    <span id="where"></span>
+    <button data-lvl="-1">KG</button><button data-lvl="0">EG</button><button data-lvl="1">OG</button><button data-lvl="2">DG</button>
+    <select id="room" aria-label="Raum"></select>
+  </div>
+</div>
+<div id="joy"><i></i></div>
+<div id="cross"></div>
+<div class="box" id="credit">Gezeichnet mit <a href="https://archlang.heissa.de/">ArchLang</a>, aufbereitet in Blender.
+Gelände DGM1 und Nachbargebäude LoD2: © Bayerische Vermessungsverwaltung (geodaten.bayern.de, CC BY 4.0).
+Bodenbedeckung, Gewässer, Gipfelnamen: © OpenStreetMap-Mitwirkende (ODbL). Gipfelhöhen = höchster DGM1-Punkt.</div>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+
+const canvas = document.getElementById("c");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, logarithmicDepthBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xdde6ec);
+scene.fog = new THREE.Fog(0xdde6ec, 6000, 20000);   // the valley fades into haze, the house stays clear
+const hemi = new THREE.HemisphereLight(0xffffff, 0x8a8f7a, 2.2);   // 0.8 once the sun is set (shadows need contrast)
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffffff, 2.0);
+sun.position.set(-30, 60, 40);
+scene.add(sun, sun.target);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+sun.castShadow = true;
+sun.shadow.mapSize.setScalar(matchMedia("(pointer: coarse)").matches ? 2048 : 4096);
+const shadowAll = (root) => root.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+
+// start view as in Blender ("00 Start Südwest mit Gelände"), glTF is y-up: (x, z, -y)
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 40000);
+camera.position.set(-34, 20, 46);
+const controls = new OrbitControls(camera, canvas);
+window.__view = { camera, controls, sun, renderer, scene };   // for scripted views (screenshots)
+controls.target.set(3, 3, 6);
+controls.enableDamping = true;
+// draw only on demand: after a change of the view, while the damping runs out, while walking
+let dirty = true;
+const invalidate = () => { dirty = true; };
+controls.addEventListener("change", invalidate);
+controls.zoomToCursor = true;                       // the wheel zooms towards the point under the pointer
+
+// double click / double tap: the point under the pointer becomes the pivot (eased over 0.4 s)
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+let pivotAnim = null;
+function pivotAt(e) {
+  if (walking) return;
+  const r = canvas.getBoundingClientRect();
+  ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObjects(scene.children, true).find((h) => h.object.isMesh && h.object.visible);
+  if (!hit) return;
+  pivotAnim = { from: controls.target.clone(), to: hit.point.clone(), t0: performance.now() };
+  invalidate();
+}
+canvas.addEventListener("dblclick", pivotAt);
+let lastTap = null;                                 // touch: own double-tap detection (the canvas blocks browser zoom)
+canvas.addEventListener("pointerup", (e) => {
+  if (e.pointerType !== "touch") return;
+  const now = performance.now();
+  if (lastTap && now - lastTap.t < 320 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30) {
+    lastTap = null;
+    pivotAt(e);
+  } else lastTap = { t: now, x: e.clientX, y: e.clientY };
+});
+controls.maxPolarAngle = Math.PI * 0.495;
+controls.maxDistance = 15000;
+
+const draco = new DRACOLoader().setDecoderPath("../../lib/jsm/libs/draco/gltf/");
+new GLTFLoader().setDRACOLoader(draco).load("./haus.glb?t=" + Date.now(), (g) => {
+  g.scene.traverse((o) => {
+    if (o.isMesh && o.material) {
+      for (const m of [].concat(o.material)) { m.side = THREE.DoubleSide; }
+    }
+  });
+  shadowAll(g.scene);
+  // the two posts under the ridge beam in the DG (haus.arch dgst1/dgst2) block the view:
+  // body invisible (no shadow, not pickable), only the edges drawn dashed
+  const posts = [];
+  g.scene.traverse((o) => {
+    if (!o.isMesh) return;
+    for (let p = o; p; p = p.parent) if (/dgst/i.test(p.name)) { posts.push(o); break; }
+  });
+  const dashMat = new THREE.LineDashedMaterial({ color: 0x333333, dashSize: 0.08, gapSize: 0.06 });
+  for (const o of posts) {
+    o.material = new THREE.MeshBasicMaterial({ visible: false });
+    o.castShadow = o.receiveShadow = false;
+    o.raycast = () => {};
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 20), dashMat);
+    edges.computeLineDistances();
+    edges.raycast = () => {};
+    o.add(edges);
+  }
+  console.log("DG posts dashed: " + posts.length);
+  scene.add(g.scene);
+  invalidate();
+  document.getElementById("load").remove();
+}, undefined, (e) => { document.getElementById("load").textContent = "Fehler beim Laden: " + e; });
+
+// ---------------------------------------------------------------- valley: Brauneck (W) .. Geierstein (E)
+// landscape.glb = DGM1 20 m grid around the 1 m plot of haus.glb, coloured by OSM land cover;
+// landscape.json = named OSM peaks with the height of the highest DGM1 cell of their top.
+new GLTFLoader().setDRACOLoader(draco).load("./landscape.glb?t=" + Date.now(), (g) => { shadowAll(g.scene); scene.add(g.scene); invalidate(); });
+const MAIN = new Set(["Brauneck", "Geierstein"]);
+const peakEls = [];
+fetch("./landscape.json?t=" + Date.now()).then((r) => r.json()).then((d) => {
+  setSun(d.sun);
+  invalidate();
+  for (const p of d.peaks) {
+    const e = document.createElement("div");
+    e.textContent = `${p.name} ${p.m} m`;
+    e.title = `${p.name}: höchster DGM1-Punkt ${p.dgm1.toFixed(1).replace(".", ",")} m ü. NHN` +
+              (p.osm_ele ? ` (Karte/OSM: ${p.osm_ele} m)` : "");
+    if (MAIN.has(p.name)) e.className = "main";
+    document.getElementById("peaks").appendChild(e);
+    peakEls.push({ el: e, at: new THREE.Vector3(...p.at), main: MAIN.has(p.name), m: p.m });
+  }
+});
+// ---------------------------------------------------------------- sun: today, always 10:00 local time
+// solar position after the NOAA formulas (accurate to ~0.1 deg); north/east of the viewer and the
+// house's mountain horizon (DGM1 + Copernicus GLO-30, 1 deg steps) come from landscape.json
+const SUN_HOUR = 10;
+const sunState = { dir: new THREE.Vector3(0.3, 0.8, 0.5), alt: 45, hidden: false, ready: false };
+function tenOClockUTC(tz) {
+  // today's date in tz, then the UTC instant at which the clock there shows SUN_HOUR:00
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" })
+    .formatToParts(new Date()).map((p) => [p.type, p.value]));
+  let t = Date.UTC(+parts.year, +parts.month - 1, +parts.day, SUN_HOUR);
+  for (let i = 0; i < 2; i++) {
+    const h = +new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", hourCycle: "h23" }).format(new Date(t));
+    t -= (h - SUN_HOUR) * 3600e3;
+  }
+  return new Date(t);
+}
+function solar(date, lat, lon) {
+  const rad = Math.PI / 180, jd = date.getTime() / 86400e3 + 2440587.5, T = (jd - 2451545) / 36525;
+  const L0 = (280.46646 + T * (36000.76983 + 0.0003032 * T)) % 360;
+  const M = 357.52911 + T * (35999.05029 - 0.0001537 * T);
+  const e = 0.016708634 - T * (0.000042037 + 0.0000001267 * T);
+  const C = Math.sin(M * rad) * (1.914602 - T * (0.004817 + 0.000014 * T)) + Math.sin(2 * M * rad) * (0.019993 - 0.000101 * T)
+          + Math.sin(3 * M * rad) * 0.000289;
+  const lam = L0 + C - 0.00569 - 0.00478 * Math.sin((125.04 - 1934.136 * T) * rad);
+  const eps = 23 + (26 + (21.448 - T * (46.815 + T * (0.00059 - T * 0.001813))) / 60) / 60 + 0.00256 * Math.cos((125.04 - 1934.136 * T) * rad);
+  const dec = Math.asin(Math.sin(eps * rad) * Math.sin(lam * rad));
+  const y = Math.tan(eps * rad / 2) ** 2;
+  const eot = 4 / rad * (y * Math.sin(2 * L0 * rad) - 2 * e * Math.sin(M * rad) + 4 * e * y * Math.sin(M * rad) * Math.cos(2 * L0 * rad)
+          - 0.5 * y * y * Math.sin(4 * L0 * rad) - 1.25 * e * e * Math.sin(2 * M * rad));        // minutes
+  const minutes = date.getUTCHours() * 60 + date.getUTCMinutes() + date.getUTCSeconds() / 60;
+  const ha = ((minutes + eot + 4 * lon) / 4 - 180) * rad;                                       // hour angle
+  const la = lat * rad;
+  const alt = Math.asin(Math.sin(la) * Math.sin(dec) + Math.cos(la) * Math.cos(dec) * Math.cos(ha));
+  const az = Math.atan2(Math.sin(ha), Math.cos(ha) * Math.sin(la) - Math.tan(dec) * Math.cos(la)) / rad + 180;   // from north
+  return { alt: alt / rad, az: (az + 360) % 360 };
+}
+function setSun(cfg) {
+  const when = tenOClockUTC(cfg.tz);
+  const { alt, az } = solar(when, cfg.lat, cfg.lon);
+  const a = az * Math.PI / 180, h = alt * Math.PI / 180;
+  const hx = cfg.north[0] * Math.cos(a) + cfg.east[0] * Math.sin(a);
+  const hz = cfg.north[1] * Math.cos(a) + cfg.east[1] * Math.sin(a);
+  sunState.dir.set(hx * Math.cos(h), Math.sin(h), hz * Math.cos(h)).normalize();
+  const hor = cfg.horizon_deg, i0 = Math.floor(az) % 360, f = az - Math.floor(az);
+  const horAt = hor[i0] * (1 - f) + hor[(i0 + 1) % 360] * f;
+  Object.assign(sunState, { alt, hidden: alt < horAt, ready: true });
+  const DIRS = ["N", "NNO", "NO", "ONO", "O", "OSO", "SO", "SSO", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
+  const day = new Intl.DateTimeFormat("de-DE", { timeZone: cfg.tz, day: "numeric", month: "long" }).format(when);
+  const n1 = (v) => v.toFixed(1).replace(".", ",");
+  document.getElementById("sunline").textContent = alt < 0
+    ? `Sonne am ${day}, 10:00 Uhr: noch unter dem Horizont`
+    : `Sonne am ${day}, 10:00 Uhr: ${DIRS[Math.round(az / 22.5) % 16]} (${Math.round(az)}°), ${n1(alt)}° hoch – ` +
+      (sunState.hidden ? `am Haus noch hinter dem Berg (Horizont ${n1(horAt)}°)` : `scheint am Haus (Berge dort ${n1(horAt)}°)`);
+}
+const SUN_WARM = new THREE.Color(0xffb36b), SUN_WHITE = new THREE.Color(0xfff6e8);
+function placeSun() {
+  // the shadow box follows the view: a few hundred m around the house, the whole valley from afar
+  const focus = walking ? camera.position : controls.target;
+  const dist = camera.position.distanceTo(controls.target);
+  const half = walking ? 80 : Math.min(Math.max(dist * 2.5, 90), 7000);
+  const sc = sun.shadow.camera;
+  if (sc.right !== half) {
+    sc.left = sc.bottom = -half; sc.right = sc.top = half;
+    sc.near = 1; sc.far = 4 * half + 3000;
+    sc.updateProjectionMatrix();
+    sun.shadow.normalBias = half / 1500;
+    sun.shadow.bias = -0.0002;
+  }
+  sun.target.position.copy(focus);
+  sun.position.copy(focus).addScaledVector(sunState.dir, 2 * half + 1500);
+  if (!sunState.ready) return;
+  const up = Math.max(sunState.alt, 0);
+  sun.color.copy(SUN_WARM).lerp(SUN_WHITE, Math.min(up / 25, 1));
+  // close to the house a mountain in front of the sun is beyond the shadow box: dim the sun instead
+  const blocked = sunState.hidden && half < 2500;
+  // sky light low, sun strong: a low winter sun gets 1/sin(alt) more, so the ground in the sun stays
+  // about equally bright and the shadows show at 13 deg as well as at 55 deg
+  hemi.intensity = 0.8;
+  sun.intensity = sunState.alt <= 0 || blocked ? 0.15 : Math.min(Math.max(1.4 / Math.sin(Math.max(up, 1) * Math.PI / 180), 2.5), 6);
+}
+const tmpV = new THREE.Vector3();
+{ // the house itself, marked in the valley view
+  const e = document.createElement("div");
+  e.textContent = "Haus"; e.className = "main";
+  document.getElementById("peaks").appendChild(e);
+  peakEls.push({ el: e, at: new THREE.Vector3(4.5, 14, 6.5), main: true, house: true, m: 1e4 });
+}
+{ // the playground south of the southern neighbour (spielplatz_blender.py), shown up to 2,5 km away
+  const e = document.createElement("div");
+  e.textContent = "Kinderspielplatz am Bach"; e.className = "main";
+  document.getElementById("peaks").appendChild(e);
+  peakEls.push({ el: e, at: new THREE.Vector3(3, 5.5, 62), main: true, near: 2500, m: 9e3 });
+}
+{ // the largest load of the preliminary design (archlang-roof 0.2.1, design.md, 2026-12-19):
+  // the post dgst1 under the ridge beam (plan x 4455, y 5835), snow zone 3, 681 m; shown near
+  // the house only, also while walking; placed above the post, not on the exact point
+  const e = document.createElement("div");
+  e.textContent = "Max. Last: Pfosten unter dem First 129 kN (1,35 G + 1,5 S, Vorbemessung)"; e.className = "main";
+  document.getElementById("peaks").appendChild(e);
+  peakEls.push({ el: e, at: new THREE.Vector3(4.455, 7.83 + 2.3, 5.835), main: true, near: 120, walk: true, m: 8e3 });
+}
+function placeLabels() {
+  const w = innerWidth, h = innerHeight, taken = [];
+  // main labels first, then the higher peaks; a label that would cover one already placed stays hidden
+  for (const p of [...peakEls].sort((a, b) => (b.main - a.main) || (b.m - a.m))) {
+    tmpV.copy(p.at).project(camera);
+    const d = camera.position.distanceTo(p.at);
+    const x = (tmpV.x + 1) / 2 * w, y = (1 - tmpV.y) / 2 * h;
+    let vis = (!walking || p.walk) && tmpV.z < 1 && Math.abs(tmpV.x) < 1.1 && Math.abs(tmpV.y) < 1.1 &&
+              (p.main || d < 13000) && !(p.house && d < 400) && !(p.near && d > p.near);
+    const half = p.el.offsetWidth / 2 || 50;
+    if (vis && !p.main) vis = !taken.some((t) => Math.abs(t[0] - x) < t[2] + half + 6 && Math.abs(t[1] - y) < 16);
+    p.el.style.display = vis ? "block" : "none";
+    if (vis) { p.el.style.left = x + "px"; p.el.style.top = y + "px"; taken.push([x, y, half]); }
+  }
+}
+const VIEWS = {
+  vHaus: { pos: [-34, 20, 46], target: [3, 3, 6] },
+};
+for (const id of Object.keys(VIEWS)) {
+  document.getElementById(id).onclick = () => {
+    setWalk(false);
+    camera.position.set(...VIEWS[id].pos);
+    controls.target.set(...VIEWS[id].target);
+    invalidate();
+  };
+}
+
+// ---------------------------------------------------------------- walk mode
+// Model coordinates in the viewer: x = haus.arch x (m, east), z = haus.arch y (m, south),
+// y = height; KG floor at 0, storey heights from haus.arch (2,51 / 2,66 / 2,66).
+const EYE = 1.65;
+const LEVELS = {
+  "-1": { name: "Keller", short: "KG", floor: 0.00 },
+  "0":  { name: "Erdgeschoss", short: "EG", floor: 2.51 },
+  "1":  { name: "Obergeschoss", short: "OG", floor: 5.17 },
+  "2":  { name: "Dachgeschoss", short: "DG", floor: 7.83 },
+};
+// spawn points: [label, x, z, look-at x, look-at z]; room boxes from haus.arch (wall centrelines)
+const STD = (wasch, kueche, zw, zno) => [
+  ["Treppenhaus", 0.6, 1.2, 4.9, 1.2],
+  ["WC", 5.63, 1.5, 5.63, 0.0],
+  ["Vorraum", 5.63, 2.0, 5.63, 3.8],
+  [wasch, 6.6, 0.5, 8.4, 3.4],
+  [kueche, 3.1, 5.5, 0.4, 2.9],
+  ["Flur", 4.3, 2.9, 4.3, 8.9],
+  [zw, 3.1, 6.4, 0.4, 8.6],
+  [zno, 5.5, 4.3, 8.5, 7.3],
+  ["Zimmer", 5.5, 8.1, 8.5, 12.7],
+  ["Wohnzimmer", 4.6, 9.3, 0.4, 12.7],
+];
+const ROOMS = {
+  "-1": STD("Waschkeller", "Tankraum", "Heizung", "Weinkeller"),
+  "0": STD("Bad", "Küche", "Stube", "Schlafzimmer"),
+  "1": [...STD("Bad", "Küche", "Esszimmer", "Schlafzimmer"), ["Balkon West", -0.74, 0.8, -0.74, 12.5]],
+  "2": [
+    ["Wohnraum", 4.4, 8.6, 4.4, 13.0],
+    ["Bett unter der Schräge", 2.7, 10.3, 2.7, 7.0],
+    ["Sofa (Blick zum TV)", 2.73, 8.6, 2.54, 12.8],
+    ["Küche", 3.3, 1.8, 1.9, 5.9],
+    ["Vorraum (Treppe)", 4.35, 1.8, 4.35, 7.5],
+    ["Flur", 4.45, 4.7, 1.8, 4.2],
+    ["SZ Nord", 5.4, 1.0, 7.6, 3.6],
+    ["Bad", 5.3, 7.4, 7.0, 5.4],
+    ["Schlafzimmer SO", 6.5, 10.345, 8.6, 10.345],
+    ["Balkon DG", 4.45, 13.7, 4.45, 20.0],
+  ],
+};
+
+let walking = false, lvl = "0", yaw = 0, pitch = 0;
+const saved = { pos: new THREE.Vector3(), target: new THREE.Vector3() };
+const keys = new Set();
+const joy = { id: null, x0: 0, y0: 0, dx: 0, dy: 0 };
+const look = { id: null, x: 0, y: 0 };
+const el = (id) => document.getElementById(id);
+const roomSel = el("room");
+
+function applyLook() {
+  camera.rotation.set(pitch, yaw, 0, "YXZ");
+  invalidate();
+}
+function spawn(i) {
+  const r = ROOMS[lvl][i];
+  camera.position.set(r[1], LEVELS[lvl].floor + EYE, r[2]);
+  yaw = Math.atan2(-(r[3] - r[1]), -(r[4] - r[2]));
+  pitch = 0;
+  applyLook();
+  roomSel.value = String(i);
+}
+function setLevel(l, keepXZ) {
+  lvl = String(l);
+  roomSel.innerHTML = ROOMS[lvl].map((r, i) => `<option value="${i}">${r[0]}</option>`).join("");
+  for (const b of document.querySelectorAll("#walkbar [data-lvl]")) b.classList.toggle("on", b.dataset.lvl === lvl);
+  el("where").textContent = LEVELS[lvl].name;
+  invalidate();
+  if (keepXZ) camera.position.y = LEVELS[lvl].floor + EYE;
+  else spawn(0);
+}
+const HELP_ORBIT = el("help").textContent;
+const HELP_WALK = matchMedia("(pointer: coarse)").matches
+  ? "Linke Bildhälfte: gehen (Joystick) · rechte Bildhälfte: umsehen · Geschoss und Raum oben rechts. Wände sind durchlässig."
+  : "W A S D / Pfeiltasten: gehen · Shift: schneller · Maus ziehen: umsehen · Bild auf / ab: Geschoss · Wände sind durchlässig.";
+
+function setWalk(on) {
+  if (on === walking) return;
+  walking = on;
+  document.body.classList.toggle("walk", on);
+  el("bWalk").classList.toggle("on", on);
+  el("bOrbit").classList.toggle("on", !on);
+  el("help").textContent = on ? HELP_WALK : HELP_ORBIT;
+  controls.enabled = !on;
+  if (on) {
+    saved.pos.copy(camera.position); saved.target.copy(controls.target);
+    camera.fov = 70; camera.near = 0.05;
+    setLevel("0");
+    spawn(ROOMS["0"].findIndex((r) => r[0] === "Wohnzimmer"));
+  } else {
+    camera.fov = 40; camera.near = 0.1;
+    camera.position.copy(saved.pos); controls.target.copy(saved.target);
+    camera.up.set(0, 1, 0); camera.lookAt(controls.target);
+    keys.clear(); joy.id = look.id = null; el("joy").style.display = "none";
+  }
+  camera.updateProjectionMatrix();
+  invalidate();
+}
+el("bWalk").onclick = () => setWalk(true);
+el("bOrbit").onclick = () => setWalk(false);
+for (const b of document.querySelectorAll("#walkbar [data-lvl]")) b.onclick = () => setLevel(b.dataset.lvl);
+roomSel.onchange = () => { spawn(+roomSel.value); roomSel.blur(); };
+
+addEventListener("keydown", (e) => {
+  if (!walking || e.target === roomSel) return;
+  const k = e.key.toLowerCase();
+  if (k === "pageup" || k === "pagedown") {
+    const next = +lvl + (k === "pageup" ? 1 : -1);
+    if (LEVELS[next]) setLevel(next, true);
+    e.preventDefault();
+    return;
+  }
+  if (["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright", "shift"].includes(k)) {
+    keys.add(k); e.preventDefault();
+  }
+});
+addEventListener("keyup", (e) => keys.delete(e.key.toLowerCase()));
+addEventListener("blur", () => keys.clear());
+
+canvas.addEventListener("pointerdown", (e) => {
+  if (!walking) return;
+  if (e.pointerType === "touch" && e.clientX < innerWidth / 2 && joy.id === null) {
+    Object.assign(joy, { id: e.pointerId, x0: e.clientX, y0: e.clientY, dx: 0, dy: 0 });
+    const j = el("joy"); j.style.left = e.clientX + "px"; j.style.top = e.clientY + "px"; j.style.display = "block";
+    j.firstElementChild.style.transform = "";
+  } else if (look.id === null) {
+    Object.assign(look, { id: e.pointerId, x: e.clientX, y: e.clientY });
+  } else return;
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener("pointermove", (e) => {
+  if (!walking) return;
+  if (e.pointerId === joy.id) {
+    let dx = e.clientX - joy.x0, dy = e.clientY - joy.y0;
+    const len = Math.hypot(dx, dy), max = 50;
+    if (len > max) { dx *= max / len; dy *= max / len; }
+    joy.dx = dx / max; joy.dy = dy / max;
+    el("joy").firstElementChild.style.transform = `translate(${dx}px, ${dy}px)`;
+  } else if (e.pointerId === look.id) {
+    const s = e.pointerType === "touch" ? 0.006 : 0.004;
+    yaw -= (e.clientX - look.x) * s;
+    pitch = Math.max(-1.4, Math.min(1.4, pitch - (e.clientY - look.y) * s));
+    look.x = e.clientX; look.y = e.clientY;
+    applyLook();
+  }
+});
+const release = (e) => {
+  if (e.pointerId === joy.id) { joy.id = null; joy.dx = joy.dy = 0; el("joy").style.display = "none"; }
+  if (e.pointerId === look.id) look.id = null;
+};
+canvas.addEventListener("pointerup", release);
+canvas.addEventListener("pointercancel", release);
+canvas.addEventListener("contextmenu", (e) => { if (walking) e.preventDefault(); });
+
+const clock = new THREE.Clock();
+const fwd = new THREE.Vector3(), right = new THREE.Vector3();
+function walkStep(dt) {
+  let f = joy.id !== null ? -joy.dy : 0, s = joy.id !== null ? joy.dx : 0;
+  if (keys.has("w") || keys.has("arrowup")) f += 1;
+  if (keys.has("s") || keys.has("arrowdown")) f -= 1;
+  if (keys.has("d") || keys.has("arrowright")) s += 1;
+  if (keys.has("a") || keys.has("arrowleft")) s -= 1;
+  if (!f && !s) return false;
+  const speed = keys.has("shift") ? 3.5 : 1.4;
+  fwd.set(-Math.sin(yaw), 0, -Math.cos(yaw));
+  right.set(Math.cos(yaw), 0, -Math.sin(yaw));
+  camera.position.addScaledVector(fwd, f * speed * dt).addScaledVector(right, s * speed * dt);
+  return true;
+}
+
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  invalidate();
+}
+addEventListener("resize", resize);
+resize();
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.1);
+  if (walking) { walkStep(dt); dirty = true; }    // walking: draw every frame
+  else {
+    if (pivotAnim) {
+      const k = Math.min((performance.now() - pivotAnim.t0) / 400, 1);
+      controls.target.lerpVectors(pivotAnim.from, pivotAnim.to, k * k * (3 - 2 * k));
+      if (k === 1) pivotAnim = null;
+    }
+    controls.update();                             // orbit: update() fires "change" only if the view moved
+  }
+  if (!dirty) return;
+  dirty = false;
+  placeSun();
+  renderer.render(scene, camera);
+  placeLabels();
+});
+</script>
+</body>
+</html>
