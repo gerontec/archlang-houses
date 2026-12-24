@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>Two real houses in ArchLang</title>
+<title>Three real houses in ArchLang</title>
 <style>
   body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #222; background: #f4f4f2; }
   main { max-width: 46em; margin: 0 auto; padding: 32px 20px; }
@@ -18,9 +18,9 @@
 </head>
 <body>
 <main>
-<h1>Two real houses in ArchLang</h1>
-<p>Both houses stand in Bavaria and are drawn in <a href="https://github.com/ChanMeng666/archlang">ArchLang</a> from the basement to the roof.
-The 3D models are built with archlang-3d and set in Blender on the official terrain and the neighbouring buildings. The floor plans are rendered
+<h1>Three real houses in ArchLang</h1>
+<p>Houses 1 and 2 stand in Bavaria; all three are drawn in <a href="https://github.com/ChanMeng666/archlang">ArchLang</a> from the basement to the roof.
+The 3D models are built with archlang-3d; those of houses 1 and 2 are set in Blender on the official terrain and the neighbouring buildings. The floor plans are rendered
 from the same source with <code>archlang compile --level n</code>. The roof frames are a preliminary design by archlang-roof, not a structural proof.
 The street names are replaced by "Musterstraße". The pages switch between English and German (button at the top right); the as-built model of house 1 is in German only.</p>
 
@@ -36,6 +36,14 @@ The north roof is matched to the main house with a gable dormer; the roof frame 
 <p>Three entrances, 21 flats over basement, ground floor, two upper floors and the attic, a garage and parking.
 One gable roof over the three houses with three dormers, 16 roof windows, four chimneys and 225 PV modules.</p>
 <a class="go" href="house-2/?lang=en">3D</a><a class="go alt" href="house-2/plan.html?lang=en">Floor plans (2D)</a>
+</div>
+
+<div class="card">
+<h2>House 3 – town house with a shop, a roof with hips and a valley</h2>
+<p>Basement, ground floor with a shop front, upper floor and attic; small rooms and the annex lie at half-landing level.
+The roof is an L: a cross gable to the street, a hip, a valley and a gable over the balcony, laid out by archlang-roof from the
+eaves outline alone (roof plan with every rafter). The 3D view shows a stand-in roof of two overlapping roofs, until ArchLang builds valleys.</p>
+<a class="go" href="house-3/">3D</a><a class="go alt" href="house-3/plan.html?lang=en">Floor plans (2D)</a><a class="go alt" href="house-3/roof.svg">Roof plan</a>
 </div>
 
 <p><small>Terrain DGM1 and buildings LoD2 © Bayerische Vermessungsverwaltung (geodaten.bayern.de, CC BY 4.0).
