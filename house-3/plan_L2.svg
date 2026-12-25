@@ -6,10 +6,6 @@
 <polygon points="5998,6439 11400,6439 11400,9689 5998,9689" fill="#fbfaf7"/>
 <polygon points="250,5300 11400,5300 11400,6439 5998,6439 5998,9689 11400,9689 11400,10825 8250,10825 8250,16400 5998,16400 5998,10999 2502,10999 2502,16400 250,16400" fill="#fbfaf7"/>
 </g>
-<g id="A-COLS" inkscape:groupmode="layer" inkscape:label="A-COLS">
-<polygon points="2577,10574 4107,10574 4107,10924 2577,10924" fill="#4a4a4a" stroke="#1b1b1b" stroke-width="9"/>
-<polygon points="6183,10574 7540,10574 7540,11074 6183,11074" fill="#4a4a4a" stroke="#1b1b1b" stroke-width="9"/>
-</g>
 <g id="A-FLOR-STRS" inkscape:groupmode="layer" inkscape:label="A-FLOR-STRS">
 <polygon points="500,7656 1500,7656 1500,9406 500,9406" fill="#f4f2ee" stroke="#6c6864" stroke-width="9"/>
 <line x1="1560" y1="8166.42" x2="440" y2="8603.92" stroke="#a8a29a" stroke-width="9"/>
@@ -33,9 +29,9 @@
 <text x="2900" y="9260.17" font-size="100" fill="#333333" text-anchor="middle" dominant-baseline="central">DN</text>
 </g>
 <g id="A-WALL" inkscape:groupmode="layer" inkscape:label="A-WALL">
-<path d="M 0,10509 L 500,10509 L 500,16150 L 3250,16150 L 3250,16650 L 0,16650 Z M 0,5050 L 3750,5050 L 3750,5550 L 500,5550 L 500,9509 L 0,9509 Z M 11150,10575 L 11150,8564 L 11650,8564 L 11650,11075 L 8500,11075 L 8500,12553 L 8000,12553 L 8000,10575 Z M 11150,5550 L 4750,5550 L 4750,5050 L 11650,5050 L 11650,7564 L 11150,7564 Z M 5250,16150 L 8000,16150 L 8000,13553 L 8500,13553 L 8500,16650 L 5250,16650 Z" fill="url(#hatch-brick)" fill-rule="nonzero"/>
+<path d="M 0,10509 L 500,10509 L 500,16150 L 3250,16150 L 3250,16650 L 0,16650 Z M 0,5050 L 3750,5050 L 3750,5550 L 500,5550 L 500,9509 L 0,9509 Z M 11150,10575 L 11150,8564 L 11650,8564 L 11650,11075 L 8500,11075 L 8500,12553 L 8000,12553 L 8000,10575 Z M 11150,5550 L 4750,5550 L 4750,5050 L 11650,5050 L 11650,7564 L 11150,7564 Z M 2577,10574 L 4107,10574 L 4107,10924 L 2577,10924 Z M 2677,10674 L 2677,10824 L 4007,10824 L 4007,10674 Z M 5250,16150 L 8000,16150 L 8000,13553 L 8500,13553 L 8500,16650 L 5250,16650 Z M 6183,10574 L 7540,10574 L 7540,11074 L 6183,11074 Z M 6283,10674 L 6283,10974 L 7440,10974 L 7440,10674 Z" fill="url(#hatch-brick)" fill-rule="nonzero"/>
 <path d="M 11150,6364 L 11150,6514 L 6073,6514 L 6073,8714 L 5923,8714 L 5923,6364 Z M 11150,9614 L 11150,9764 L 5923,9764 L 5923,9514 L 6073,9514 L 6073,9614 Z M 2427,10924 L 4976,10924 L 4976,11074 L 2577,11074 L 2577,16150 L 2427,16150 Z M 3400,6425 L 3550,6425 L 3550,9649 L 3400,9649 L 3400,6600 L 500,6600 L 500,6500 L 3400,6500 Z M 5776,10924 L 6073,10924 L 6073,16150 L 5923,16150 L 5923,11074 L 5776,11074 Z" fill="url(#poche)" fill-rule="nonzero"/>
-<path d="M 0,10509 L 500,10509 L 500,16150 L 2427,16150 L 2427,10924 L 4976,10924 L 4976,11074 L 2577,11074 L 2577,16150 L 3250,16150 L 3250,16650 L 0,16650 Z M 0,5050 L 3750,5050 L 3750,5550 L 500,5550 L 500,6500 L 3400,6500 L 3400,6425 L 3550,6425 L 3550,9649 L 3400,9649 L 3400,6600 L 500,6600 L 500,9509 L 0,9509 Z M 11150,10575 L 11150,9764 L 5923,9764 L 5923,9514 L 6073,9514 L 6073,9614 L 11150,9614 L 11150,8564 L 11650,8564 L 11650,11075 L 8500,11075 L 8500,12553 L 8000,12553 L 8000,10575 Z M 11150,5550 L 4750,5550 L 4750,5050 L 11650,5050 L 11650,7564 L 11150,7564 L 11150,6514 L 6073,6514 L 6073,8714 L 5923,8714 L 5923,6364 L 11150,6364 Z M 5250,16150 L 5923,16150 L 5923,11074 L 5776,11074 L 5776,10924 L 6073,10924 L 6073,16150 L 8000,16150 L 8000,13553 L 8500,13553 L 8500,16650 L 5250,16650 Z" fill="none" stroke="#1b1b1b" stroke-width="25" stroke-linejoin="miter" stroke-miterlimit="4"/>
+<path d="M 0,10509 L 500,10509 L 500,16150 L 2427,16150 L 2427,10924 L 2577,10924 L 2577,10574 L 4107,10574 L 4107,10924 L 4976,10924 L 4976,11074 L 2577,11074 L 2577,16150 L 3250,16150 L 3250,16650 L 0,16650 Z M 0,5050 L 3750,5050 L 3750,5550 L 500,5550 L 500,6500 L 3400,6500 L 3400,6425 L 3550,6425 L 3550,9649 L 3400,9649 L 3400,6600 L 500,6600 L 500,9509 L 0,9509 Z M 11150,10575 L 11150,9764 L 5923,9764 L 5923,9514 L 6073,9514 L 6073,9614 L 11150,9614 L 11150,8564 L 11650,8564 L 11650,11075 L 8500,11075 L 8500,12553 L 8000,12553 L 8000,10575 Z M 11150,5550 L 4750,5550 L 4750,5050 L 11650,5050 L 11650,7564 L 11150,7564 L 11150,6514 L 6073,6514 L 6073,8714 L 5923,8714 L 5923,6364 L 11150,6364 Z M 2677,10674 L 2677,10824 L 4007,10824 L 4007,10674 Z M 5250,16150 L 5923,16150 L 5923,11074 L 5776,11074 L 5776,10924 L 6073,10924 L 6073,16150 L 8000,16150 L 8000,13553 L 8500,13553 L 8500,16650 L 5250,16650 Z M 6183,10574 L 7540,10574 L 7540,11074 L 6183,11074 Z M 6283,10674 L 6283,10974 L 7440,10974 L 7440,10674 Z" fill="none" stroke="#1b1b1b" stroke-width="25" stroke-linejoin="miter" stroke-miterlimit="4"/>
 </g>
 <g id="A-DOOR" inkscape:groupmode="layer" inkscape:label="A-DOOR">
 <polygon points="4976,11074 5776,11074 5776,10924 4976,10924" fill="none"/>
@@ -80,7 +76,7 @@
 <text x="8699" y="8029" font-size="175" fill="#222222" text-anchor="middle" dominant-baseline="central" font-weight="600">Zimmer 1</text>
 <text x="8699" y="8221.5" font-size="125" fill="#7a7a7a" text-anchor="middle" dominant-baseline="central">15,7 m² net</text>
 <text x="4521.15" y="10049.51" font-size="175" fill="#222222" text-anchor="middle" dominant-baseline="central" font-weight="600">Dachraum / Flur</text>
-<text x="4521.15" y="10242.01" font-size="125" fill="#7a7a7a" text-anchor="middle" dominant-baseline="central">57,7 m² net</text>
+<text x="4521.15" y="10242.01" font-size="125" fill="#7a7a7a" text-anchor="middle" dominant-baseline="central">57,1 m² net</text>
 </g>
 <g id="A-ANNO-DIMS" inkscape:groupmode="layer" inkscape:label="A-ANNO-DIMS">
 <line x1="0" y1="16650" x2="0" y2="16800" stroke="#0E5484" stroke-width="6.3"/>
@@ -336,12 +332,12 @@
 <text x="-8137.5" y="28255" font-size="95" fill="#333333" text-anchor="middle" dominant-baseline="central">03</text>
 <text x="-7964" y="28255" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Dachraum / Flur</text>
 <text x="-5936" y="28255" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">69,77</text>
-<text x="-5236" y="28255" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">57,73</text>
+<text x="-5236" y="28255" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">57,06</text>
 <line x1="-8275" y1="28170" x2="-5200" y2="28170" stroke="#333333" stroke-width="6.5"/>
 <line x1="-8275" y1="28340" x2="-5200" y2="28340" stroke="#333333" stroke-width="9"/>
 <text x="-8239" y="28425" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central" font-weight="600">SUMME</text>
 <text x="-5936" y="28425" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central" font-weight="600">106,21</text>
-<text x="-5236" y="28425" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central" font-weight="600">90,45</text>
+<text x="-5236" y="28425" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central" font-weight="600">89,78</text>
 <polygon points="-5050,27490 -1375,27490 -1375,33610 -5050,33610" fill="none" stroke="#333333" stroke-width="9"/>
 <text x="-4976.5" y="27575" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central" font-weight="600">NOTES</text>
 <line x1="-5050" y1="27660" x2="-1375" y2="27660" stroke="#333333" stroke-width="9"/>
@@ -384,7 +380,7 @@
 <text x="-4948.5" y="32505" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">9.</text>
 <text x="-4875" y="32505" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Zufahrt 3,5 m breit knapp an der Hausmauer;</text>
 <text x="-4875" y="32675" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Holzschuppen-Zubau ca. 5,7 × 6,5 m; überdachter Balkon</text>
-<text x="-4875" y="32845" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">2,50 × 5,10 m mittig am Südgiebel im DG, darunter</text>
+<text x="-4875" y="32845" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">1,20 × 5,10 m mittig am Südgiebel im DG, darunter</text>
 <text x="-4875" y="33015" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Durchfahrt.</text>
 <text x="-4948.5" y="33185" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">10.</text>
 <text x="-4875" y="33185" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Angenommen: Objektmaße, Lage des Schachtdeckels,</text>
