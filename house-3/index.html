@@ -4332,6 +4332,10 @@ void main() {
 .lasten{max-width:min(900px,94vw);overflow-x:auto}.lasten table{border-collapse:collapse;font-size:13px;margin:4px auto}
 .lasten caption{font-weight:600;padding:4px}.lasten th,.lasten td{padding:3px 9px;border-bottom:1px solid #cfc9be;text-align:left}
 .lasten td:nth-child(n+4):nth-child(-n+6),.lasten th:nth-child(n+4):nth-child(-n+6){text-align:right;font-variant-numeric:tabular-nums}
+#archlang-replay-stage{max-width:min(100%,calc((100vh - 150px)*16/9))}
+#dachhaut{position:absolute;left:10px;top:10px;z-index:7;font:600 15px/1.2 system-ui,sans-serif;padding:9px 16px;border:0;border-radius:6px;background:#b3261e;color:#fff;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.35)}
+#dachhaut:hover{background:#8f1d17}#dachhaut:focus-visible{outline:3px solid #3d3a36;outline-offset:2px}
+@media(max-width:700px){#dachhaut{left:4px;top:4px;font-size:12px;padding:6px 9px}}
 .lastpkt{position:absolute;left:0;top:0;pointer-events:none;color:#b3261e;font:600 13px/1.2 system-ui,sans-serif;white-space:nowrap}
 .lastpkt span{position:absolute;z-index:6;transform:translate(-50%,-100%);bottom:auto;background:#fff;border:1.5px solid #b3261e;border-radius:4px;padding:2px 6px}
 .lastpkt i{position:absolute;z-index:5;width:2px;margin-left:-1px;background:#b3261e}
@@ -4345,7 +4349,7 @@ r.textContent=T("Dach","Roof");r.setAttribute("aria-label",T("Dach zeigen","Show
 const b=document.createElement("button");b.type="button";b.id="dachhaut";
 const set=o=>{window.__roofOpen=o;b.textContent=o?T("Dachhaut auflegen","Put covering back"):T("Dachhaut entfernen","Remove roof covering");
 b.title=T("Dachstuhl mit den berechneten Hauptlastpunkten","Roof frame with the computed main load points");tb.hidden=!o};
-set(false);b.onclick=()=>{set(!window.__roofOpen);if(window.__roofOpen){v.showStoreys(v.storeys)}v.showRoof(true)};r.after(b)};add();
+set(false);b.onclick=()=>{set(!window.__roofOpen);if(window.__roofOpen){v.showStoreys(v.storeys)}v.showRoof(true)};st.append(b)};add();
 const f=()=>{const v=window.__view,show=window.__roofOpen&&v&&v.roof&&v.shown===v.storeys,W=cv.clientWidth,H=cv.clientHeight,D=[];
 P.forEach((p,i)=>{const e=E[i],s=show?v.project(p.p):0,ok=s&&s[0]>0&&s[0]<1&&s[1]>0&&s[1]<1;e.hidden=!ok;if(!ok)return;
 const x=s[0]*W,y=s[1]*H,t=e.lastChild,tx=W<700?p[L].replace(/ · .* · /," · "):p[L];if(t.textContent!==tx)t.textContent=tx;const w=t.offsetWidth/2+4,lh=t.offsetHeight+4;let h=W<700?16:26;
