@@ -77,9 +77,9 @@
 <line x1="25.00" y1="134.40" x2="120.00" y2="134.40" stroke="#6b3d10" stroke-width="4.00"/>
 <line x1="83.54" y1="165.60" x2="83.54" y2="136.40" stroke="#6b3d10" stroke-width="4.00"/>
 <line x1="25.00" y1="25.00" x2="120.00" y2="95.25" stroke="#b03a2e" stroke-width="0.6" stroke-dasharray="3 1.2"/>
-<text x="72.50" y="60.13" font-size="2.6" fill="#222" dx="1" dy="-1">G1 7,58</text>
+<text x="72.50" y="60.13" font-size="2.6" fill="#222" dx="1" dy="-1">G1 7.58</text>
 <line x1="120.00" y1="95.25" x2="215.00" y2="165.50" stroke="#1f5fa8" stroke-width="0.6" stroke-dasharray="3 1 0.6 1"/>
-<text x="167.50" y="130.38" font-size="2.6" fill="#222" dx="1" dy="-1">K3 7,58</text>
+<text x="167.50" y="130.38" font-size="2.6" fill="#222" dx="1" dy="-1">K3 7.58</text>
 <line x1="120.00" y1="95.25" x2="328.00" y2="95.25" stroke="#222" stroke-width="0.35"/>
 <line x1="120.00" y1="95.25" x2="120.00" y2="277.00" stroke="#222" stroke-width="0.35"/>
 <line x1="182.90" y1="62.77" x2="182.90" y2="127.78" stroke="#4d7a3a" stroke-width="0.5"/>
@@ -134,23 +134,23 @@
 <rect x="162.40" y="126.18" width="3.20" height="3.20" fill="#222"/><text x="164.00" y="127.78" font-size="2.2" dx="2" dy="3">S14</text>
 <rect x="102.90" y="82.18" width="3.20" height="3.20" fill="#222"/><text x="104.50" y="83.78" font-size="2.2" dx="2" dy="3">S15</text>
 <polygon points="25.00,25.00 328.00,25.00 328.00,165.50 215.00,165.50 215.00,277.00 25.00,277.00" fill="none" stroke="#000" stroke-width="0.5"/>
-<g class="load-point"><circle cx="85.04" cy="123.7" r="1.8" fill="#c0392b" stroke="#fff" stroke-width="0.4"/><rect x="88.04" y="116.70" width="21.25" height="4.6" rx="0.8" fill="#fff" stroke="#c0392b" stroke-width="0.3"/><text x="98.67" y="120.10" font-size="3" font-weight="bold" text-anchor="middle" fill="#c0392b">P4: 45,7 kN</text></g>
-<g class="load-point"><circle cx="85.04" cy="208.5" r="1.8" fill="#c0392b" stroke="#fff" stroke-width="0.4"/><rect x="88.04" y="201.50" width="21.25" height="4.6" rx="0.8" fill="#fff" stroke="#c0392b" stroke-width="0.3"/><text x="98.67" y="204.90" font-size="3" font-weight="bold" text-anchor="middle" fill="#c0392b">P4: 43,2 kN</text></g>
-<g class="load-point"><circle cx="154.96" cy="206.26" r="1.8" fill="#c0392b" stroke="#fff" stroke-width="0.4"/><rect x="157.96" y="199.26" width="21.25" height="4.6" rx="0.8" fill="#fff" stroke="#c0392b" stroke-width="0.3"/><text x="168.59" y="202.66" font-size="3" font-weight="bold" text-anchor="middle" fill="#c0392b">P3: 40,5 kN</text></g>
-<g class="load-point"><circle cx="169.54" cy="62.78" r="1.8" fill="#c0392b" stroke="#fff" stroke-width="0.4"/><rect x="172.54" y="55.78" width="21.25" height="4.6" rx="0.8" fill="#fff" stroke="#c0392b" stroke-width="0.3"/><text x="183.16" y="59.18" font-size="3" font-weight="bold" text-anchor="middle" fill="#c0392b">P1: 33,0 kN</text></g>
+<g class="load-point"><circle cx="85.04" cy="123.7" r="1.8" fill="#c0392b" stroke="#fff" stroke-width="0.4"/><rect x="88.04" y="116.70" width="21.25" height="4.6" rx="0.8" fill="#fff" stroke="#c0392b" stroke-width="0.3"/><text x="98.67" y="120.10" font-size="3" font-weight="bold" text-anchor="middle" fill="#c0392b">P4: 45.7 kN</text></g>
+<g class="load-point"><circle cx="85.04" cy="208.5" r="1.8" fill="#c0392b" stroke="#fff" stroke-width="0.4"/><rect x="88.04" y="201.50" width="21.25" height="4.6" rx="0.8" fill="#fff" stroke="#c0392b" stroke-width="0.3"/><text x="98.67" y="204.90" font-size="3" font-weight="bold" text-anchor="middle" fill="#c0392b">P4: 43.2 kN</text></g>
+<g class="load-point"><circle cx="154.96" cy="206.26" r="1.8" fill="#c0392b" stroke="#fff" stroke-width="0.4"/><rect x="157.96" y="199.26" width="21.25" height="4.6" rx="0.8" fill="#fff" stroke="#c0392b" stroke-width="0.3"/><text x="168.59" y="202.66" font-size="3" font-weight="bold" text-anchor="middle" fill="#c0392b">P3: 40.5 kN</text></g>
+<g class="load-point"><circle cx="169.54" cy="62.78" r="1.8" fill="#c0392b" stroke="#fff" stroke-width="0.4"/><rect x="172.54" y="55.78" width="21.25" height="4.6" rx="0.8" fill="#fff" stroke="#c0392b" stroke-width="0.3"/><text x="183.16" y="59.18" font-size="3" font-weight="bold" text-anchor="middle" fill="#c0392b">P1: 33.0 kN</text></g>
 <line x1="328.00" y1="25.00" x2="328.00" y2="165.50" stroke="#000" stroke-width="1.4"/>
 <line x1="215.00" y1="277.00" x2="25.00" y2="277.00" stroke="#000" stroke-width="1.4"/>
-<circle cx="120.00" cy="95.25" r="0.7" fill="#222"/><text x="120.00" y="95.25" font-size="2.4" dx="1" dy="3">+5,55</text>
-<circle cx="328.00" cy="95.25" r="0.7" fill="#222"/><text x="328.00" y="95.25" font-size="2.4" dx="1" dy="3">+5,55</text>
-<circle cx="120.00" cy="277.00" r="0.7" fill="#222"/><text x="120.00" y="277.00" font-size="2.4" dx="1" dy="3">+5,55</text>
-<line x1="25" y1="308" x2="37" y2="308" stroke="#222" stroke-width="0.7"/><text x="39" y="309" font-size="3">First</text>
-<line x1="63" y1="308" x2="75" y2="308" stroke="#b03a2e" stroke-width="0.6" stroke-dasharray="3 1.2"/><text x="77" y="309" font-size="3">Grat</text>
-<line x1="101" y1="308" x2="113" y2="308" stroke="#1f5fa8" stroke-width="0.6" stroke-dasharray="3 1 0.6 1"/><text x="115" y="309" font-size="3">Kehle</text>
-<line x1="139" y1="308" x2="151" y2="308" stroke="#000" stroke-width="1.4"/><text x="153" y="309" font-size="3">Giebel</text>
-<circle cx="175" cy="308" r="1.8" fill="#c0392b"/><text x="179" y="309" font-size="3">Hauptlastpunkte, E_d in kN</text>
-<text x="25" y="318" font-size="3">Dachneigung 53,52 / 45°, Traufe +0,80 über FFB; M 1:50</text>
+<circle cx="120.00" cy="95.25" r="0.7" fill="#222"/><text x="120.00" y="95.25" font-size="2.4" dx="1" dy="3">+5.55</text>
+<circle cx="328.00" cy="95.25" r="0.7" fill="#222"/><text x="328.00" y="95.25" font-size="2.4" dx="1" dy="3">+5.55</text>
+<circle cx="120.00" cy="277.00" r="0.7" fill="#222"/><text x="120.00" y="277.00" font-size="2.4" dx="1" dy="3">+5.55</text>
+<line x1="25" y1="308" x2="37" y2="308" stroke="#222" stroke-width="0.7"/><text x="39" y="309" font-size="3">Ridge</text>
+<line x1="63" y1="308" x2="75" y2="308" stroke="#b03a2e" stroke-width="0.6" stroke-dasharray="3 1.2"/><text x="77" y="309" font-size="3">Hip</text>
+<line x1="101" y1="308" x2="113" y2="308" stroke="#1f5fa8" stroke-width="0.6" stroke-dasharray="3 1 0.6 1"/><text x="115" y="309" font-size="3">Valley</text>
+<line x1="139" y1="308" x2="151" y2="308" stroke="#000" stroke-width="1.4"/><text x="153" y="309" font-size="3">Gable</text>
+<circle cx="175" cy="308" r="1.8" fill="#c0392b"/><text x="179" y="309" font-size="3">Main load points, E_d in kN</text>
+<text x="25" y="318" font-size="3">Pitch 53.52 / 45°, eaves +0.80 m above the floor; scale 1:50</text>
 <text x="25" y="324" font-size="2.6">1 hip rafter, 1 valley rafter, 9 hip jack, 41 rafter, 8 valley jack, 1 valley jack, cut, 2 header, 1 rafter, cut, 7 purlin, 15 post, 19 collar tie, 10 strut</text>
-<text x="25" y="330" font-size="2.6">Lasten: Schnee sk 3,91 kN/m², auf dem Dach s 1,56 (μ1 0,40), Eigengewicht g 1,00 kN/m² Dachfläche; Dachfläche 244,98 m², G 245 kN, S 184 kN</text>
-<text x="25" y="335" font-size="2.6">Sparren 100/140 C24 (η 0,85); G1 100/120 (η 0,71), K3 100/180 (η 0,96), P1 140/200 (η 0,96), P2 100/200 (η 0,82), P3 140/180 (η 0,96), P4 160/220 (η 0,96)</text>
-<text x="25" y="341" font-size="2.4" fill="#a00">Vorbemessung, Öffnungen mit Wechseln, keine Gauben, kein Wind. Kein Standsicherheitsnachweis: von einem Tragwerksplaner zu prüfen.</text>
+<text x="25" y="330" font-size="2.6">Loads: snow sk 3.91 kN/m², on the roof s 1.56 (μ1 0.40), dead load g 1.00 kN/m² of roof; roof area 244.98 m², G 245 kN, S 184 kN</text>
+<text x="25" y="335" font-size="2.6">Rafters 100/140 C24 (η 0.85); G1 100/120 (η 0.71), K3 100/180 (η 0.96), P1 140/200 (η 0.96), P2 100/200 (η 0.82), P3 140/180 (η 0.96), P4 160/220 (η 0.96)</text>
+<text x="25" y="341" font-size="2.4" fill="#a00">Preliminary design: openings with headers, no dormers, no wind. Not a structural proof; a structural engineer has to check it.</text>
 </svg>
