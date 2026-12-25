@@ -4341,13 +4341,13 @@ void main() {
 .lastpkt i{position:absolute;z-index:5;width:2px;margin-left:-1px;background:#b3261e}
 .lastpkt b{position:absolute;left:-6px;top:-11px;border:6px solid transparent;border-top:11px solid #b3261e;border-bottom:0}
 @media(max-width:700px){.lastpkt{font-size:10px}.lastpkt span{padding:0 3px;border-width:1px}}
-</style><script>(()=>{const P=[{"p": [2502, 13202, 9485], "de": "1 · P4 · 45,7 kN", "en": "1 · P4 · 45.7 kN"}, {"p": [2502, 13202, 13725], "de": "2 · P4 · 43,2 kN", "en": "2 · P4 · 43.2 kN"}, {"p": [5998, 13202, 13613], "de": "3 · P3 · 40,5 kN", "en": "3 · P3 · 40.5 kN"}, {"p": [6727, 12755, 6439], "de": "4 · P1 · 33,0 kN", "en": "4 · P1 · 33.0 kN"}],q=new URLSearchParams(location.search).get("lang"),L=(q||navigator.language||"en").startsWith("de")?"de":"en",T=(d,e)=>L==="de"?d:e;
+</style><script>(()=>{const P=[{"p": [2502, 13202, 9485], "de": "1 · P4 · 45,7 kN", "en": "1 · P4 · 45.7 kN"}, {"p": [2502, 13202, 13725], "de": "2 · P4 · 43,2 kN", "en": "2 · P4 · 43.2 kN"}, {"p": [5998, 13202, 13613], "de": "3 · P3 · 40,5 kN", "en": "3 · P3 · 40.5 kN"}, {"p": [6727, 12755, 6439], "de": "4 · P1 · 33,0 kN", "en": "4 · P1 · 33.0 kN"}],q=new URLSearchParams(location.search).get("lang"),L=(q||navigator.language||"en").startsWith("de")?"de":"en",T=(d,e)=>L==="de"?d:e,B=(d,e)=>e;
 const st=document.getElementById("archlang-replay-stage"),cv=document.getElementById("archlang-replay"),tb=[...document.querySelectorAll(".lasten")].find(e=>e.lang===L);
 const E=P.map(p=>{const e=document.createElement("div");e.className="lastpkt";e.hidden=true;e.innerHTML="<i></i><b></b><span></span>";st.append(e);return e});
 const add=()=>{const v=window.__view,r=document.querySelector(".archlang-views button[data-roof]");if(!v||!r)return setTimeout(add,200);
-r.textContent=T("Dach","Roof");r.setAttribute("aria-label",T("Dach zeigen","Show the roof"));
+r.textContent=B("Dach","Roof");r.setAttribute("aria-label",B("Dach zeigen","Show the roof"));
 const b=document.createElement("button");b.type="button";b.id="dachhaut";
-const set=o=>{window.__roofOpen=o;b.textContent=o?T("Dachhaut auflegen","Put covering back"):T("Dachhaut entfernen","Remove roof covering");
+const set=o=>{window.__roofOpen=o;b.textContent=o?B("Dachhaut auflegen","Put covering back"):B("Dachhaut entfernen","Remove roof covering");
 b.title=T("Dachstuhl mit den berechneten Hauptlastpunkten","Roof frame with the computed main load points");tb.hidden=!o};
 set(false);b.onclick=()=>{set(!window.__roofOpen);if(window.__roofOpen){v.showStoreys(v.storeys)}v.showRoof(true)};st.append(b)};add();
 const f=()=>{const v=window.__view,show=window.__roofOpen&&v&&v.roof&&v.shown===v.storeys,W=cv.clientWidth,H=cv.clientHeight,D=[];
