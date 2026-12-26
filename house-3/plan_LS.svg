@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"  width="2358" height="1558" viewBox="-3792 -3792 23584 15584" font-family="Helvetica, Arial, sans-serif">
+<defs><pattern id="poche" patternUnits="userSpaceOnUse" width="228.8" height="228.8" patternTransform="rotate(45)"><rect width="228.8" height="228.8" fill="#e9e4db"/><line x1="0" y1="0" x2="0" y2="228.8" stroke="#b9b1a4" stroke-width="19.71"/></pattern></defs>
+<rect x="-3792" y="-3792" width="23584" height="15584" fill="#ffffff"/>
+<g id="A-FLOR" inkscape:groupmode="layer" inkscape:label="A-FLOR">
+<polygon points="200,200 15800,200 15800,7800 200,7800" fill="#fbfaf7"/>
+</g>
+<g id="A-COLS" inkscape:groupmode="layer" inkscape:label="A-COLS">
+<polygon points="8000,2150 8160,2150 8160,2310 8000,2310" fill="#4a4a4a" stroke="#1b1b1b" stroke-width="28.16"/>
+<polygon points="8000,5850 8160,5850 8160,6010 8000,6010" fill="#4a4a4a" stroke="#1b1b1b" stroke-width="28.16"/>
+<polygon points="4050,2150 4210,2150 4210,2310 4050,2310" fill="#4a4a4a" stroke="#1b1b1b" stroke-width="28.16"/>
+<polygon points="11950,2150 12110,2150 12110,2310 11950,2310" fill="#4a4a4a" stroke="#1b1b1b" stroke-width="28.16"/>
+<polygon points="11950,5850 12110,5850 12110,6010 11950,6010" fill="#4a4a4a" stroke="#1b1b1b" stroke-width="28.16"/>
+<polygon points="4050,5850 4210,5850 4210,6010 4050,6010" fill="#4a4a4a" stroke="#1b1b1b" stroke-width="28.16"/>
+</g>
+<g id="A-WALL" inkscape:groupmode="layer" inkscape:label="A-WALL">
+<path d="M 0,0 L 16000,0 L 16000,2250 L 15800,2250 L 15800,200 L 200,200 L 200,2250 L 0,2250 Z M 0,5750 L 200,5750 L 200,7800 L 15800,7800 L 15800,5750 L 16000,5750 L 16000,8000 L 0,8000 Z" fill="url(#poche)" fill-rule="nonzero"/>
+<path d="M 0,0 L 16000,0 L 16000,2250 L 15800,2250 L 15800,200 L 200,200 L 200,2250 L 0,2250 Z M 0,5750 L 200,5750 L 200,7800 L 15800,7800 L 15800,5750 L 16000,5750 L 16000,8000 L 0,8000 Z" fill="none" stroke="#1b1b1b" stroke-width="49.28" stroke-linejoin="miter" stroke-miterlimit="4"/>
+</g>
+<g id="A-DOOR" inkscape:groupmode="layer" inkscape:label="A-DOOR">
+<polygon points="200,5750 200,2250 0,2250 0,5750" fill="none"/>
+<line x1="255" y1="2250" x2="255" y2="9250" stroke="#555555" stroke-width="28.16" stroke-dasharray="168.96 112.64"/>
+<polygon points="220,7675 220,3825 290,3825 290,7675" fill="#ffffff" stroke="#555555" stroke-width="36.61"/>
+<polygon points="15800,2250 15800,5750 16000,5750 16000,2250" fill="none"/>
+<line x1="15745" y1="5750" x2="15745" y2="-1250" stroke="#555555" stroke-width="28.16" stroke-dasharray="168.96 112.64"/>
+<polygon points="15780,325 15780,4175 15710,4175 15710,325" fill="#ffffff" stroke="#555555" stroke-width="36.61"/>
+</g>
+<g id="A-ANNO-TEXT" inkscape:groupmode="layer" inkscape:label="A-ANNO-TEXT">
+<text x="10340" y="3894.4" font-size="528" fill="#222222" text-anchor="middle" dominant-baseline="central" font-weight="600">Drive-through</text>
+<text x="10340" y="4475.2" font-size="387.2" fill="#7a7a7a" text-anchor="middle" dominant-baseline="central">118.6 m²</text>
+</g>
+<g id="A-ANNO-DIMS" inkscape:groupmode="layer" inkscape:label="A-ANNO-DIMS">
+<line x1="16000" y1="0" x2="16000" y2="-1500" stroke="#0E5484" stroke-width="19.71"/>
+<line x1="0" y1="0" x2="0" y2="-1500" stroke="#0E5484" stroke-width="19.71"/>
+<line x1="16000" y1="-1500" x2="0" y2="-1500" stroke="#0E5484" stroke-width="28.16"/>
+<line x1="15850.66" y1="-1649.34" x2="16149.34" y2="-1350.66" stroke="#0E5484" stroke-width="28.16"/>
+<line x1="-149.34" y1="-1649.34" x2="149.34" y2="-1350.66" stroke="#0E5484" stroke-width="28.16"/>
+<text x="8000" y="-1746.4" font-size="352" fill="#0E5484" text-anchor="middle" dominant-baseline="central" transform="rotate(0 8000 -1746.4)">16000</text>
+<line x1="0" y1="0" x2="-1500" y2="0" stroke="#0E5484" stroke-width="19.71"/>
+<line x1="0" y1="8000" x2="-1500" y2="8000" stroke="#0E5484" stroke-width="19.71"/>
+<line x1="-1500" y1="0" x2="-1500" y2="8000" stroke="#0E5484" stroke-width="28.16"/>
+<line x1="-1649.34" y1="149.34" x2="-1350.66" y2="-149.34" stroke="#0E5484" stroke-width="28.16"/>
+<line x1="-1649.34" y1="8149.34" x2="-1350.66" y2="7850.66" stroke="#0E5484" stroke-width="28.16"/>
+<text x="-1746.4" y="4000" font-size="352" fill="#0E5484" text-anchor="middle" dominant-baseline="central" transform="rotate(90 -1746.4 4000)">8000</text>
+<line x1="8000" y1="2230" x2="8000" y2="5770" stroke="#0E5484" stroke-width="28.16"/>
+<line x1="7850.66" y1="2379.34" x2="8149.34" y2="2080.66" stroke="#0E5484" stroke-width="28.16"/>
+<line x1="7850.66" y1="5919.34" x2="8149.34" y2="5620.66" stroke="#0E5484" stroke-width="28.16"/>
+<text x="7753.6" y="4000" font-size="352" fill="#0E5484" text-anchor="middle" dominant-baseline="central" transform="rotate(90 7753.6 4000)">3540</text>
+</g>
+<g id="A-ROOF" inkscape:groupmode="layer" inkscape:label="A-ROOF">
+<polygon points="-800,-800 16800,-800 16800,8800 -800,8800" fill="none" stroke="#888888" stroke-width="28.16" stroke-dasharray="168.96 112.64"/>
+<line x1="-800" y1="4000" x2="16800" y2="4000" stroke="#888888" stroke-width="28.16" stroke-dasharray="168.96 112.64"/>
+</g>
+<g><polygon points="16008,-3237.6 15612,-1970.4 16008,-2247.6 16404,-1970.4" fill="#333333" transform="rotate(305 16008 -2445.6)"/><text x="15059.36" y="-3109.85" font-size="457.6" fill="#333333" text-anchor="middle" dominant-baseline="central">N</text></g>
+<g><rect x="-800" y="9680" width="2500" height="246.4" fill="#333333"/><rect x="1700" y="9680" width="2500" height="246.4" fill="none" stroke="#333333" stroke-width="28.16"/><text x="-800" y="10278.4" font-size="352" fill="#333333" text-anchor="start" dominant-baseline="central">0</text><text x="4200" y="10278.4" font-size="352" fill="#333333" text-anchor="middle" dominant-baseline="central">5 m</text></g>
+<g><rect x="10816" y="9680" width="5984" height="809.6" fill="none" stroke="#333333" stroke-width="28.16"/><text x="11115.2" y="10084.8" font-size="267.52" fill="#888888" dominant-baseline="central">LEVEL</text><text x="16500.8" y="10084.8" font-size="334.4" fill="#333333" text-anchor="end" dominant-baseline="central">0 — Ground floor</text></g>
+</svg>

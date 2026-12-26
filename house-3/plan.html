@@ -21,7 +21,7 @@
 <div id="bar">
   <div class="row"><button id="b3D">3D</button><button class="on">2D</button><button id="bLang">EN</button></div>
   <div class="row" id="lv">
-    <button data-l="-1"></button><button data-l="0"></button><button data-l="1"></button><button data-l="2"></button>
+    <button data-l="-1"></button><button data-l="0"></button><button data-l="1"></button><button data-l="2"></button><button data-l="S"></button>
   </div>
   <div class="row"><button id="zIn">+</button><button id="zOut">−</button><button id="zFit"></button></div>
 </div>
@@ -33,8 +33,8 @@ const LANG = (new URLSearchParams(location.search).get("lang") || localStorage.g
 localStorage.setItem("k9lang", LANG);
 const T = (de, en) => (LANG === "en" ? en : de);
 document.documentElement.lang = LANG;
-const NAMES = { "-1": T("KG", "Bsmt"), "0": T("EG", "GF"), "1": T("OG", "1F"), "2": T("DG", "Attic") };
-const LONG = { "-1": T("Kellergeschoss", "Basement"), "0": T("Erdgeschoss", "Ground floor"), "1": T("Obergeschoss", "Upper floor"), "2": T("Dachgeschoss", "Attic") };
+const NAMES = { "-1": T("KG", "Bsmt"), "0": T("EG", "GF"), "1": T("OG", "1F"), "2": T("DG", "Attic"), "S": T("Scheune", "Barn") };
+const LONG = { "-1": T("Kellergeschoss", "Basement"), "0": T("Erdgeschoss", "Ground floor"), "1": T("Obergeschoss", "Upper floor"), "2": T("Dachgeschoss", "Attic"), "S": T("Durchfahrtsscheune (geplant)", "Drive-through barn (planned)") };
 document.title = T("Musterstraße 135 – Grundrisse", "Musterstraße 135 – floor plans");
 document.getElementById("ttl").textContent = document.title;
 document.getElementById("hlp").textContent = T(
@@ -83,7 +83,7 @@ stage.addEventListener("pointermove", (e) => {
 const up = (e) => { ptrs.delete(e.pointerId); pinch = 0; if (!ptrs.size) stage.classList.remove("drag"); };
 stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
 addEventListener("resize", fit);
-show(["-1", "0", "1", "2"].includes(lvl) ? lvl : "0");
+show(["-1", "0", "1", "2", "S"].includes(lvl) ? lvl : "0");
 </script>
 </body>
 </html>
