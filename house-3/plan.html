@@ -28,7 +28,7 @@
 <div id="stage"><img id="plan" alt=""></div>
 <script>
 // Floor plans of the town house, rendered by the ArchLang CLI per storey
-// (archlang compile <plan> --level n -o plan_L<n>.svg, ArchLang 1.75.0, 2026-12-24). DE / EN like the 3D page.
+// (archlang compile <plan> --level n -o plan_L<n>.svg, ArchLang 1.78.0, 2026-12-26). DE / EN like the 3D page.
 const LANG = (new URLSearchParams(location.search).get("lang") || localStorage.getItem("k9lang") || "de") === "en" ? "en" : "de";
 localStorage.setItem("k9lang", LANG);
 const T = (de, en) => (LANG === "en" ? en : de);

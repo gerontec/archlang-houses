@@ -1,6 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="594mm" height="841mm" viewBox="-9025 -6290 29700 42050" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="594mm" height="841mm" viewBox="-8631.25 -6290 29700 42050" font-family="Helvetica, Arial, sans-serif">
 <defs><pattern id="hatch-brick" patternUnits="userSpaceOnUse" width="180" height="84"><rect width="180" height="84" fill="#e9e4db"/><line x1="0" y1="84" x2="180" y2="84" stroke="#b9b1a4" stroke-width="5.4"/><line x1="0" y1="42" x2="180" y2="42" stroke="#b9b1a4" stroke-width="5.4"/><line x1="90" y1="0" x2="90" y2="42" stroke="#b9b1a4" stroke-width="5.4"/><line x1="0" y1="42" x2="0" y2="84" stroke="#b9b1a4" stroke-width="5.4"/><line x1="180" y1="42" x2="180" y2="84" stroke="#b9b1a4" stroke-width="5.4"/></pattern><pattern id="poche" patternUnits="userSpaceOnUse" width="60" height="60" patternTransform="rotate(45)"><rect width="60" height="60" fill="#e9e4db"/><line x1="0" y1="0" x2="0" y2="60" stroke="#b9b1a4" stroke-width="6.3"/></pattern></defs>
-<rect x="-9025" y="-6290" width="29700" height="42050" fill="#ffffff"/>
+<rect x="-8631.25" y="-6290" width="29700" height="42050" fill="#ffffff"/>
+<g id="A-FLOR-BALC" inkscape:groupmode="layer" inkscape:label="A-FLOR-BALC">
+<polygon points="11650,5514 12850,5514 12850,10614 11650,10614" fill="#f1efeb"/>
+<polygon points="11650,5514 12850,5514 12850,10614 11650,10614" fill="none" stroke="#9a9488" stroke-width="6.5"/>
+<line x1="11650" y1="5514" x2="12850" y2="5514" stroke="#9a9488" stroke-width="6.5"/>
+<line x1="11650" y1="5568" x2="12796" y2="5568" stroke="#9a9488" stroke-width="6.5"/>
+<line x1="11650" y1="5514" x2="11650" y2="5568" stroke="#9a9488" stroke-width="6.5"/>
+<line x1="12250" y1="5514" x2="12250" y2="5568" stroke="#9a9488" stroke-width="6.5"/>
+<line x1="12850" y1="5514" x2="12850" y2="5568" stroke="#9a9488" stroke-width="6.5"/>
+<line x1="11650" y1="10614" x2="12850" y2="10614" stroke="#9a9488" stroke-width="6.5"/>
+<line x1="11650" y1="10560" x2="12796" y2="10560" stroke="#9a9488" stroke-width="6.5"/>
+<line x1="11650" y1="10614" x2="11650" y2="10560" stroke="#9a9488" stroke-width="6.5"/>
+<line x1="12250" y1="10614" x2="12250" y2="10560" stroke="#9a9488" stroke-width="6.5"/>
+<line x1="12850" y1="10614" x2="12850" y2="10560" stroke="#9a9488" stroke-width="6.5"/>
+<line x1="12850" y1="5514" x2="12850" y2="10614" stroke="#9a9488" stroke-width="6.5"/>
+<line x1="12796" y1="5568" x2="12796" y2="10560" stroke="#9a9488" stroke-width="6.5"/>
+<line x1="12850" y1="5514" x2="12796" y2="5514" stroke="#9a9488" stroke-width="6.5"/>
+<line x1="12850" y1="6789" x2="12796" y2="6789" stroke="#9a9488" stroke-width="6.5"/>
+<line x1="12850" y1="8064" x2="12796" y2="8064" stroke="#9a9488" stroke-width="6.5"/>
+<line x1="12850" y1="9339" x2="12796" y2="9339" stroke="#9a9488" stroke-width="6.5"/>
+<line x1="12850" y1="10614" x2="12796" y2="10614" stroke="#9a9488" stroke-width="6.5"/>
+<text x="12610" y="8044" font-size="100" fill="#9a9488" text-anchor="middle" dominant-baseline="central" font-weight="600">Balkon</text>
+<text x="12610" y="8154" font-size="85" fill="#9a9488" text-anchor="middle" dominant-baseline="central">6,1 m²</text>
+</g>
 <g id="A-FLOR" inkscape:groupmode="layer" inkscape:label="A-FLOR">
 <polygon points="2502,10999 5998,10999 5998,16400 2502,16400" fill="#fbfaf7"/>
 <polygon points="5998,6439 11400,6439 11400,9689 5998,9689" fill="#fbfaf7"/>
@@ -309,86 +332,86 @@
 <text x="5912.5" y="5300" font-size="125" fill="#0E5484" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 5912.5 5300)">500</text>
 </g>
 <g id="A-ANNO" inkscape:groupmode="layer" inkscape:label="A-ANNO">
-<polygon points="-8275,27490 -5200,27490 -5200,28510 -8275,28510" fill="none" stroke="#333333" stroke-width="9"/>
-<text x="-8239" y="27575" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central" font-weight="600">ROOM SCHEDULE</text>
-<line x1="-8275" y1="27660" x2="-5200" y2="27660" stroke="#333333" stroke-width="9"/>
-<text x="-8137.5" y="27745" font-size="76" fill="#888888" text-anchor="middle" dominant-baseline="central" font-weight="600">NO.</text>
-<text x="-7964" y="27745" font-size="76" fill="#888888" text-anchor="start" dominant-baseline="central" font-weight="600">NAME</text>
-<line x1="-8000" y1="27660" x2="-8000" y2="28340" stroke="#333333" stroke-width="6.5"/>
-<text x="-5936" y="27745" font-size="76" fill="#888888" text-anchor="end" dominant-baseline="central" font-weight="600">AREA (CENTRELINE, m²)</text>
-<line x1="-7000" y1="27660" x2="-7000" y2="28510" stroke="#333333" stroke-width="6.5"/>
-<text x="-5236" y="27745" font-size="76" fill="#888888" text-anchor="end" dominant-baseline="central" font-weight="600">NET AREA (m²)</text>
-<line x1="-5900" y1="27660" x2="-5900" y2="28510" stroke="#333333" stroke-width="6.5"/>
-<line x1="-8275" y1="27830" x2="-5200" y2="27830" stroke="#333333" stroke-width="9"/>
-<text x="-8137.5" y="27915" font-size="95" fill="#333333" text-anchor="middle" dominant-baseline="central">01</text>
-<text x="-7964" y="27915" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Zimmer 2</text>
-<text x="-5936" y="27915" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">18,88</text>
-<text x="-5236" y="27915" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">16,98</text>
-<text x="-8137.5" y="28085" font-size="95" fill="#333333" text-anchor="middle" dominant-baseline="central">02</text>
-<text x="-7964" y="28085" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Zimmer 1</text>
-<text x="-5936" y="28085" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">17,56</text>
-<text x="-5236" y="28085" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">15,74</text>
-<line x1="-8275" y1="28000" x2="-5200" y2="28000" stroke="#333333" stroke-width="6.5"/>
-<text x="-8137.5" y="28255" font-size="95" fill="#333333" text-anchor="middle" dominant-baseline="central">03</text>
-<text x="-7964" y="28255" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Dachraum / Flur</text>
-<text x="-5936" y="28255" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">69,77</text>
-<text x="-5236" y="28255" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">57,06</text>
-<line x1="-8275" y1="28170" x2="-5200" y2="28170" stroke="#333333" stroke-width="6.5"/>
-<line x1="-8275" y1="28340" x2="-5200" y2="28340" stroke="#333333" stroke-width="9"/>
-<text x="-8239" y="28425" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central" font-weight="600">SUMME</text>
-<text x="-5936" y="28425" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central" font-weight="600">106,21</text>
-<text x="-5236" y="28425" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central" font-weight="600">89,78</text>
-<polygon points="-5050,27490 -1375,27490 -1375,33610 -5050,33610" fill="none" stroke="#333333" stroke-width="9"/>
-<text x="-4976.5" y="27575" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central" font-weight="600">NOTES</text>
-<line x1="-5050" y1="27660" x2="-1375" y2="27660" stroke="#333333" stroke-width="9"/>
-<text x="-4948.5" y="27745" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">1.</text>
-<text x="-4875" y="27745" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Neu gezeichnet nach einer Bestandsaufnahme (DXF, 1:100,</text>
-<text x="-4875" y="27915" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">2025); Maße aus dem DXF-Modellbereich.</text>
-<text x="-4948.5" y="28085" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">2.</text>
-<text x="-4875" y="28085" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Geschosshöhen (OK FFB bis OK FFB) laut Schnitt A: KG 2,70</text>
-<text x="-4875" y="28255" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">/ EG 3,50 / OG 3,20 / DG 2,50 m; Deckenaufbauten nicht</text>
-<text x="-4875" y="28425" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">aufgenommen.</text>
-<text x="-4948.5" y="28595" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">3.</text>
-<text x="-4875" y="28595" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Übergang, WC und Anbau (Holzschuppen) liegen auf Höhe des</text>
-<text x="-4875" y="28765" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Zwischenpodests; kurze Treppe im Anbau zur Außentür Ost.</text>
-<text x="-4948.5" y="28935" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">4.</text>
-<text x="-4875" y="28935" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">KG: südlicher Teil unter Zimmer 2 nicht unterkellert (nur</text>
-<text x="-4875" y="29105" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Fundamentmauern).</text>
-<text x="-4948.5" y="29275" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">5.</text>
-<text x="-4875" y="29275" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Planung 30.11.2026: Anbau = Holzschuppen (kein Bad); EG:</text>
-<text x="-4875" y="29445" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Flurmauer Vorraum|Zimmer 2 entfernt, Bad in der</text>
-<text x="-4875" y="29615" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">bisherigen Küche, Küche im bisherigen Zimmer 1; Fallrohr</text>
-<text x="-4875" y="29785" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">DN 100 durch die EG-Decke in die Waschküche, unter der</text>
-<text x="-4875" y="29955" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">KG-Decke ca. 2,6 m zum Kanalschacht unter dem Schuppen;</text>
-<text x="-4875" y="30125" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Spüle DN 50 ca. 4,1 m zum Fallrohr; Gefälle jeweils ≥ 2</text>
-<text x="-4875" y="30295" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">%.</text>
-<text x="-4948.5" y="30465" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">6.</text>
-<text x="-4875" y="30465" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Planung 20.12.2026: EG-Zwischenpodest: Trennwand WC</text>
-<text x="-4875" y="30635" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">(unter der Treppe) | Vorraum (HWB + Speicher) entfernt -&gt;</text>
-<text x="-4875" y="30805" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Duschbad 2,90 × 0,90 m: WC bleibt, Dusche 80 × 90 an</text>
-<text x="-4875" y="30975" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Stelle der Wand, HWB bleibt; eine Tür 0,80 vom Podest am</text>
-<text x="-4875" y="31145" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Ostende, WC-Tür und Tür zum Schuppen zugemauert. Offen:</text>
-<text x="-4875" y="31315" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">lichte Höhe an der Dusche (≥ 2,00), Lüfter nach außen,</text>
-<text x="-4875" y="31485" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Warmwasser für die Dusche.</text>
-<text x="-4948.5" y="31655" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">7.</text>
-<text x="-4875" y="31655" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Nordrichtung: Planoberkante = Osten (Bestandsplan ohne</text>
-<text x="-4875" y="31825" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Nordpfeil; aus den Ansichten und dem Kataster).</text>
-<text x="-4948.5" y="31995" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">8.</text>
-<text x="-4875" y="31995" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Ladenfront EG Straßengiebel = realer Bestand lt. Foto:</text>
-<text x="-4875" y="32165" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Schaufenster 2,50 / Ladentür 1,00 / Schaufenster 2,72 /</text>
-<text x="-4875" y="32335" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Glasfeld 1,00.</text>
-<text x="-4948.5" y="32505" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">9.</text>
-<text x="-4875" y="32505" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Zufahrt 3,5 m breit knapp an der Hausmauer;</text>
-<text x="-4875" y="32675" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Holzschuppen-Zubau ca. 5,7 × 6,5 m; überdachter Balkon</text>
-<text x="-4875" y="32845" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">1,20 × 5,10 m mittig am Südgiebel im DG, darunter</text>
-<text x="-4875" y="33015" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Durchfahrt.</text>
-<text x="-4948.5" y="33185" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">10.</text>
-<text x="-4875" y="33185" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Angenommen: Objektmaße, Lage des Schachtdeckels,</text>
-<text x="-4875" y="33355" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Raumnamen ohne Bezeichnung im Bestandsplan (Flur,</text>
-<text x="-4875" y="33525" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Übergang, Abstellraum, Dachraum, Schacht, Nische).</text>
+<polygon points="-7881.25,27490 -4806.25,27490 -4806.25,28510 -7881.25,28510" fill="none" stroke="#333333" stroke-width="9"/>
+<text x="-7845.25" y="27575" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central" font-weight="600">ROOM SCHEDULE</text>
+<line x1="-7881.25" y1="27660" x2="-4806.25" y2="27660" stroke="#333333" stroke-width="9"/>
+<text x="-7743.75" y="27745" font-size="76" fill="#888888" text-anchor="middle" dominant-baseline="central" font-weight="600">NO.</text>
+<text x="-7570.25" y="27745" font-size="76" fill="#888888" text-anchor="start" dominant-baseline="central" font-weight="600">NAME</text>
+<line x1="-7606.25" y1="27660" x2="-7606.25" y2="28340" stroke="#333333" stroke-width="6.5"/>
+<text x="-5542.25" y="27745" font-size="76" fill="#888888" text-anchor="end" dominant-baseline="central" font-weight="600">AREA (CENTRELINE, m²)</text>
+<line x1="-6606.25" y1="27660" x2="-6606.25" y2="28510" stroke="#333333" stroke-width="6.5"/>
+<text x="-4842.25" y="27745" font-size="76" fill="#888888" text-anchor="end" dominant-baseline="central" font-weight="600">NET AREA (m²)</text>
+<line x1="-5506.25" y1="27660" x2="-5506.25" y2="28510" stroke="#333333" stroke-width="6.5"/>
+<line x1="-7881.25" y1="27830" x2="-4806.25" y2="27830" stroke="#333333" stroke-width="9"/>
+<text x="-7743.75" y="27915" font-size="95" fill="#333333" text-anchor="middle" dominant-baseline="central">01</text>
+<text x="-7570.25" y="27915" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Zimmer 2</text>
+<text x="-5542.25" y="27915" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">18,88</text>
+<text x="-4842.25" y="27915" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">16,98</text>
+<text x="-7743.75" y="28085" font-size="95" fill="#333333" text-anchor="middle" dominant-baseline="central">02</text>
+<text x="-7570.25" y="28085" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Zimmer 1</text>
+<text x="-5542.25" y="28085" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">17,56</text>
+<text x="-4842.25" y="28085" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">15,74</text>
+<line x1="-7881.25" y1="28000" x2="-4806.25" y2="28000" stroke="#333333" stroke-width="6.5"/>
+<text x="-7743.75" y="28255" font-size="95" fill="#333333" text-anchor="middle" dominant-baseline="central">03</text>
+<text x="-7570.25" y="28255" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Dachraum / Flur</text>
+<text x="-5542.25" y="28255" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">69,77</text>
+<text x="-4842.25" y="28255" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">57,06</text>
+<line x1="-7881.25" y1="28170" x2="-4806.25" y2="28170" stroke="#333333" stroke-width="6.5"/>
+<line x1="-7881.25" y1="28340" x2="-4806.25" y2="28340" stroke="#333333" stroke-width="9"/>
+<text x="-7845.25" y="28425" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central" font-weight="600">SUMME</text>
+<text x="-5542.25" y="28425" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central" font-weight="600">106,21</text>
+<text x="-4842.25" y="28425" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central" font-weight="600">89,78</text>
+<polygon points="-4656.25,27490 -981.25,27490 -981.25,33610 -4656.25,33610" fill="none" stroke="#333333" stroke-width="9"/>
+<text x="-4582.75" y="27575" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central" font-weight="600">NOTES</text>
+<line x1="-4656.25" y1="27660" x2="-981.25" y2="27660" stroke="#333333" stroke-width="9"/>
+<text x="-4554.75" y="27745" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">1.</text>
+<text x="-4481.25" y="27745" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Neu gezeichnet nach einer Bestandsaufnahme (DXF, 1:100,</text>
+<text x="-4481.25" y="27915" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">2025); Maße aus dem DXF-Modellbereich.</text>
+<text x="-4554.75" y="28085" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">2.</text>
+<text x="-4481.25" y="28085" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Geschosshöhen (OK FFB bis OK FFB) laut Schnitt A: KG 2,70</text>
+<text x="-4481.25" y="28255" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">/ EG 3,50 / OG 3,20 / DG 2,50 m; Deckenaufbauten nicht</text>
+<text x="-4481.25" y="28425" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">aufgenommen.</text>
+<text x="-4554.75" y="28595" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">3.</text>
+<text x="-4481.25" y="28595" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Übergang, WC und Anbau (Holzschuppen) liegen auf Höhe des</text>
+<text x="-4481.25" y="28765" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Zwischenpodests; kurze Treppe im Anbau zur Außentür Ost.</text>
+<text x="-4554.75" y="28935" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">4.</text>
+<text x="-4481.25" y="28935" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">KG: südlicher Teil unter Zimmer 2 nicht unterkellert (nur</text>
+<text x="-4481.25" y="29105" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Fundamentmauern).</text>
+<text x="-4554.75" y="29275" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">5.</text>
+<text x="-4481.25" y="29275" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Planung 30.11.2026: Anbau = Holzschuppen (kein Bad); EG:</text>
+<text x="-4481.25" y="29445" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Flurmauer Vorraum|Zimmer 2 entfernt, Bad in der</text>
+<text x="-4481.25" y="29615" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">bisherigen Küche, Küche im bisherigen Zimmer 1; Fallrohr</text>
+<text x="-4481.25" y="29785" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">DN 100 durch die EG-Decke in die Waschküche, unter der</text>
+<text x="-4481.25" y="29955" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">KG-Decke ca. 2,6 m zum Kanalschacht unter dem Schuppen;</text>
+<text x="-4481.25" y="30125" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Spüle DN 50 ca. 4,1 m zum Fallrohr; Gefälle jeweils ≥ 2</text>
+<text x="-4481.25" y="30295" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">%.</text>
+<text x="-4554.75" y="30465" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">6.</text>
+<text x="-4481.25" y="30465" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Planung 20.12.2026: EG-Zwischenpodest: Trennwand WC</text>
+<text x="-4481.25" y="30635" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">(unter der Treppe) | Vorraum (HWB + Speicher) entfernt -&gt;</text>
+<text x="-4481.25" y="30805" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Duschbad 2,90 × 0,90 m: WC bleibt, Dusche 80 × 90 an</text>
+<text x="-4481.25" y="30975" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Stelle der Wand, HWB bleibt; eine Tür 0,80 vom Podest am</text>
+<text x="-4481.25" y="31145" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Ostende, WC-Tür und Tür zum Schuppen zugemauert. Offen:</text>
+<text x="-4481.25" y="31315" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">lichte Höhe an der Dusche (≥ 2,00), Lüfter nach außen,</text>
+<text x="-4481.25" y="31485" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Warmwasser für die Dusche.</text>
+<text x="-4554.75" y="31655" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">7.</text>
+<text x="-4481.25" y="31655" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Nordrichtung: Planoberkante = Osten (Bestandsplan ohne</text>
+<text x="-4481.25" y="31825" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Nordpfeil; aus den Ansichten und dem Kataster).</text>
+<text x="-4554.75" y="31995" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">8.</text>
+<text x="-4481.25" y="31995" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Ladenfront EG Straßengiebel = realer Bestand lt. Foto:</text>
+<text x="-4481.25" y="32165" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Schaufenster 2,50 / Ladentür 1,00 / Schaufenster 2,72 /</text>
+<text x="-4481.25" y="32335" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Glasfeld 1,00.</text>
+<text x="-4554.75" y="32505" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">9.</text>
+<text x="-4481.25" y="32505" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Zufahrt 3,5 m breit knapp an der Hausmauer;</text>
+<text x="-4481.25" y="32675" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Holzschuppen-Zubau ca. 5,7 × 6,5 m; überdachter Balkon</text>
+<text x="-4481.25" y="32845" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">1,20 × 5,10 m mittig am Südgiebel im DG, darunter</text>
+<text x="-4481.25" y="33015" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Durchfahrt.</text>
+<text x="-4554.75" y="33185" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">10.</text>
+<text x="-4481.25" y="33185" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Angenommen: Objektmaße, Lage des Schachtdeckels,</text>
+<text x="-4481.25" y="33355" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Raumnamen ohne Bezeichnung im Bestandsplan (Flur,</text>
+<text x="-4481.25" y="33525" font-size="95" fill="#333333" text-anchor="start" dominant-baseline="central">Übergang, Abstellraum, Dachraum, Schacht, Nische).</text>
 </g>
-<g><polygon points="13188.43,3550 13075.93,3910 13188.43,3831.25 13300.93,3910" fill="#333333" transform="rotate(270 13188.43 3775)"/><text x="12859.43" y="3775" font-size="130" fill="#333333" text-anchor="middle" dominant-baseline="central">N</text></g>
-<g><rect x="-8275" y="33860" width="500" height="70" fill="#333333"/><rect x="-7775" y="33860" width="500" height="70" fill="none" stroke="#333333" stroke-width="9"/><text x="-8275" y="34030" font-size="100" fill="#333333" text-anchor="start" dominant-baseline="central">0</text><text x="-7275" y="34030" font-size="100" fill="#333333" text-anchor="middle" dominant-baseline="central">1 m</text></g>
-<g><rect x="18225" y="33860" width="1700" height="1150" fill="none" stroke="#333333" stroke-width="9"/><text x="18310" y="33917.5" font-size="76" fill="#888888" dominant-baseline="central">PROJECT</text><text x="19840" y="34021" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">Musterstraße 135 – Umbau</text><text x="18310" y="34205" font-size="76" fill="#888888" dominant-baseline="central">DRAWN BY</text><text x="19840" y="34205" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">nach Bestandsaufnahme 2025</text><line x1="18225" y1="34090" x2="19925" y2="34090" stroke="#333333" stroke-width="4.5"/><text x="18310" y="34435" font-size="76" fill="#888888" dominant-baseline="central">DATE</text><text x="19840" y="34435" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">2026-12-24</text><line x1="18225" y1="34320" x2="19925" y2="34320" stroke="#333333" stroke-width="4.5"/><text x="18310" y="34665" font-size="76" fill="#888888" dominant-baseline="central">SCALE</text><text x="19840" y="34665" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">1:50</text><line x1="18225" y1="34550" x2="19925" y2="34550" stroke="#333333" stroke-width="4.5"/><text x="18310" y="34895" font-size="76" fill="#888888" dominant-baseline="central">LEVEL</text><text x="19840" y="34895" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">2 — Dachgeschoss</text><line x1="18225" y1="34780" x2="19925" y2="34780" stroke="#333333" stroke-width="4.5"/></g>
-<text x="-8775" y="35635" font-size="125" fill="#333333" dominant-baseline="central">Room areas net of walls (* room outline)</text>
+<g><polygon points="12625,4412.5 12512.5,4772.5 12625,4693.75 12737.5,4772.5" fill="#333333" transform="rotate(270 12625 4637.5)"/><text x="12296" y="4637.5" font-size="130" fill="#333333" text-anchor="middle" dominant-baseline="central">N</text></g>
+<g><rect x="-7881.25" y="33860" width="500" height="70" fill="#333333"/><rect x="-7381.25" y="33860" width="500" height="70" fill="none" stroke="#333333" stroke-width="9"/><text x="-7881.25" y="34030" font-size="100" fill="#333333" text-anchor="start" dominant-baseline="central">0</text><text x="-6881.25" y="34030" font-size="100" fill="#333333" text-anchor="middle" dominant-baseline="central">1 m</text></g>
+<g><rect x="18618.75" y="33860" width="1700" height="1150" fill="none" stroke="#333333" stroke-width="9"/><text x="18703.75" y="33917.5" font-size="76" fill="#888888" dominant-baseline="central">PROJECT</text><text x="20233.75" y="34021" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">Musterstraße 135 – Umbau</text><text x="18703.75" y="34205" font-size="76" fill="#888888" dominant-baseline="central">DRAWN BY</text><text x="20233.75" y="34205" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">nach Bestandsaufnahme 2025</text><line x1="18618.75" y1="34090" x2="20318.75" y2="34090" stroke="#333333" stroke-width="4.5"/><text x="18703.75" y="34435" font-size="76" fill="#888888" dominant-baseline="central">DATE</text><text x="20233.75" y="34435" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">2026-12-24</text><line x1="18618.75" y1="34320" x2="20318.75" y2="34320" stroke="#333333" stroke-width="4.5"/><text x="18703.75" y="34665" font-size="76" fill="#888888" dominant-baseline="central">SCALE</text><text x="20233.75" y="34665" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">1:50</text><line x1="18618.75" y1="34550" x2="20318.75" y2="34550" stroke="#333333" stroke-width="4.5"/><text x="18703.75" y="34895" font-size="76" fill="#888888" dominant-baseline="central">LEVEL</text><text x="20233.75" y="34895" font-size="95" fill="#333333" text-anchor="end" dominant-baseline="central">2 — Dachgeschoss</text><line x1="18618.75" y1="34780" x2="20318.75" y2="34780" stroke="#333333" stroke-width="4.5"/></g>
+<text x="-8381.25" y="35635" font-size="125" fill="#333333" dominant-baseline="central">Room areas net of walls (* room outline)</text>
 </svg>
