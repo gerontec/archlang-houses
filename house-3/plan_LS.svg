@@ -5,12 +5,12 @@
 <polygon points="200,200 15800,200 15800,7800 200,7800" fill="#fbfaf7"/>
 </g>
 <g id="A-COLS" inkscape:groupmode="layer" inkscape:label="A-COLS">
-<polygon points="8000,2150 8160,2150 8160,2310 8000,2310" fill="#4a4a4a" stroke="#1b1b1b" stroke-width="28.16"/>
-<polygon points="8000,5850 8160,5850 8160,6010 8000,6010" fill="#4a4a4a" stroke="#1b1b1b" stroke-width="28.16"/>
-<polygon points="4050,2150 4210,2150 4210,2310 4050,2310" fill="#4a4a4a" stroke="#1b1b1b" stroke-width="28.16"/>
-<polygon points="11950,2150 12110,2150 12110,2310 11950,2310" fill="#4a4a4a" stroke="#1b1b1b" stroke-width="28.16"/>
-<polygon points="11950,5850 12110,5850 12110,6010 11950,6010" fill="#4a4a4a" stroke="#1b1b1b" stroke-width="28.16"/>
-<polygon points="4050,5850 4210,5850 4210,6010 4050,6010" fill="#4a4a4a" stroke="#1b1b1b" stroke-width="28.16"/>
+<polygon points="8000,2100 8240,2100 8240,2340 8000,2340" fill="#4a4a4a" stroke="#1b1b1b" stroke-width="28.16"/>
+<polygon points="8000,5900 8240,5900 8240,6140 8000,6140" fill="#4a4a4a" stroke="#1b1b1b" stroke-width="28.16"/>
+<polygon points="4050,2100 4290,2100 4290,2340 4050,2340" fill="#4a4a4a" stroke="#1b1b1b" stroke-width="28.16"/>
+<polygon points="11950,2100 12190,2100 12190,2340 11950,2340" fill="#4a4a4a" stroke="#1b1b1b" stroke-width="28.16"/>
+<polygon points="11950,5900 12190,5900 12190,6140 11950,6140" fill="#4a4a4a" stroke="#1b1b1b" stroke-width="28.16"/>
+<polygon points="4050,5900 4290,5900 4290,6140 4050,6140" fill="#4a4a4a" stroke="#1b1b1b" stroke-width="28.16"/>
 </g>
 <g id="A-WALL" inkscape:groupmode="layer" inkscape:label="A-WALL">
 <path d="M 0,0 L 16000,0 L 16000,2250 L 15800,2250 L 15800,200 L 200,200 L 200,2250 L 0,2250 Z M 0,5750 L 200,5750 L 200,7800 L 15800,7800 L 15800,5750 L 16000,5750 L 16000,8000 L 0,8000 Z" fill="url(#poche)" fill-rule="nonzero"/>
@@ -25,8 +25,8 @@
 <polygon points="15780,325 15780,4175 15710,4175 15710,325" fill="#ffffff" stroke="#555555" stroke-width="36.61"/>
 </g>
 <g id="A-ANNO-TEXT" inkscape:groupmode="layer" inkscape:label="A-ANNO-TEXT">
-<text x="10340" y="3894.4" font-size="528" fill="#222222" text-anchor="middle" dominant-baseline="central" font-weight="600">Drive-through</text>
-<text x="10340" y="4475.2" font-size="387.2" fill="#7a7a7a" text-anchor="middle" dominant-baseline="central">118.6 m²</text>
+<text x="8000" y="5034.4" font-size="528" fill="#222222" text-anchor="middle" dominant-baseline="central" font-weight="600">Drive-through</text>
+<text x="8000" y="5615.2" font-size="387.2" fill="#7a7a7a" text-anchor="middle" dominant-baseline="central">118.6 m²</text>
 </g>
 <g id="A-ANNO-DIMS" inkscape:groupmode="layer" inkscape:label="A-ANNO-DIMS">
 <line x1="16000" y1="0" x2="16000" y2="-1500" stroke="#0E5484" stroke-width="19.71"/>
@@ -41,10 +41,10 @@
 <line x1="-1649.34" y1="149.34" x2="-1350.66" y2="-149.34" stroke="#0E5484" stroke-width="28.16"/>
 <line x1="-1649.34" y1="8149.34" x2="-1350.66" y2="7850.66" stroke="#0E5484" stroke-width="28.16"/>
 <text x="-1746.4" y="4000" font-size="352" fill="#0E5484" text-anchor="middle" dominant-baseline="central" transform="rotate(90 -1746.4 4000)">8000</text>
-<line x1="8000" y1="2230" x2="8000" y2="5770" stroke="#0E5484" stroke-width="28.16"/>
-<line x1="7850.66" y1="2379.34" x2="8149.34" y2="2080.66" stroke="#0E5484" stroke-width="28.16"/>
-<line x1="7850.66" y1="5919.34" x2="8149.34" y2="5620.66" stroke="#0E5484" stroke-width="28.16"/>
-<text x="7753.6" y="4000" font-size="352" fill="#0E5484" text-anchor="middle" dominant-baseline="central" transform="rotate(90 7753.6 4000)">3540</text>
+<line x1="8000" y1="2220" x2="8000" y2="5780" stroke="#0E5484" stroke-width="28.16"/>
+<line x1="7850.66" y1="2369.34" x2="8149.34" y2="2070.66" stroke="#0E5484" stroke-width="28.16"/>
+<line x1="7850.66" y1="5929.34" x2="8149.34" y2="5630.66" stroke="#0E5484" stroke-width="28.16"/>
+<text x="7753.6" y="4000" font-size="352" fill="#0E5484" text-anchor="middle" dominant-baseline="central" transform="rotate(90 7753.6 4000)">3560</text>
 </g>
 <g id="A-ROOF" inkscape:groupmode="layer" inkscape:label="A-ROOF">
 <polygon points="-800,-800 16800,-800 16800,8800 -800,8800" fill="none" stroke="#888888" stroke-width="28.16" stroke-dasharray="168.96 112.64"/>
